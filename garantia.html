@@ -163,7 +163,34 @@
         <div class="section-header fade-in-element visible">
             <h2>Cobertura por Pieza</h2>
             <div class="silver-divider"></div>
-            <p class="section-subtitle">Detalles de materiales y respaldo de cada diseño disponible.</p>
+            <p class="section-subtitle">Busca o filtra por categoría y estilo para consultar el respaldo de cada pieza.</p>
+        </div>
+
+        <div class="category-filters fade-in-element visible">
+            <button type="button" class="filter-btn active" data-category="todos">Todos</button>
+            <button type="button" class="filter-btn" data-category="cadenas">Cadenas</button>
+            <button type="button" class="filter-btn" data-category="manillas">Manillas</button>
+            <button type="button" class="filter-btn" data-category="aretes">Aretes</button>
+            <button type="button" class="filter-btn" data-category="anillos">Anillos</button>
+            <button type="button" class="filter-btn" data-category="dijes">Dijes</button>
+        </div>
+
+        <div class="subfilters-bar" id="warranty-subfilters-bar" style="display: none;" aria-label="Filtrar garantía por estilo"></div>
+
+       
+        <div class="search-bar-wrapper fade-in-element visible">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input
+                    type="text"
+                    id="warranty-search-input"
+                    placeholder="Buscar garantía por pieza, material o estilo..."
+                    aria-label="Buscar en garantía"
+                >
+                <button type="button" id="warranty-clear-search-btn" class="clear-search-btn" title="Limpiar búsqueda" style="display: none;">
+                    &times;
+                </button>
+            </div>
         </div>
 
         <div class="warranty-product-grid" id="warranty-product-grid">
@@ -197,6 +224,112 @@
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             const grid = document.getElementById('warranty-product-grid');
+            const categoryButtons = document.querySelectorAll('.filter-btn');
+            const subfiltersBar = document.getElementById('warranty-subfilters-bar');
+            const searchInput = document.getElementById('warranty-search-input');
+            const clearSearchBtn = document.getElementById('warranty-clear-search-btn');
+
+            const CATEGORY_SUBFILTERS = {
+                anillos: [
+                    { id: 'todos', label: 'Todos' },
+                    { id: 'hombres', label: 'Para hombres' },
+                    { id: 'mujeres', label: 'Para mujeres' },
+                    { id: 'tejidos', label: 'Tejidos' },
+                    { id: 'argollas', label: 'Argollas' }
+                ],
+                manillas: [
+                    { id: 'todos', label: 'Todas' },
+                    { id: 'tejidas', label: 'Tejidas' },
+                    { id: 'hombre', label: 'Para hombre' },
+                    { id: 'mujer', label: 'Para mujer' }
+                ],
+                cadenas: [
+                    { id: 'todos', label: 'Todas' },
+                    { id: 'masculina', label: 'Masculinas' },
+                    { id: 'femenina', label: 'Femeninas' },
+                    { id: 'unisex', label: 'Unisex' },
+                    { id: 'bebe_grandes', label: 'Bebé o grandes' }
+                ],
+                dijes: [
+                    { id: 'todos', label: 'Todos' },
+                    { id: 'iniciales', label: 'Con iniciales' },
+                    { id: 'crucifijo', label: 'Crucifijo' },
+                    { id: 'placa', label: 'Placa' }
+                ],
+                aretes: [
+                    { id: 'todos', label: 'Todos' },
+                    { id: 'candongas', label: 'Candongas' },
+                    { id: 'halo', label: 'Tipo halo' },
+                    { id: 'broche_mariposa', label: 'Broche mariposa' },
+                    { id: 'broche_rosca', label: 'Broche rosca' },
+                    { id: 'topos', label: 'Topos' }
+                ]
+            };
+
+            function matchesSubfilter(product, category, subfilter) {
+                if (!subfilter || subfilter === 'todos') return true;
+
+                const text = `${product.nombre || ''} ${product.descripcion || ''} ${product.detalles_material || ''}`.toLowerCase();
+
+               
+                if (category === 'anillos' && subfilter === 'argollas') {
+                    const esDeMujer = /\b(mujer|mujeres|femenino|femenina|coraz[oó]n|rosado|tornasol|esmeralda|halo)\b/.test(text);
+                    if (esDeMujer) return false;
+                    if (Array.isArray(product.subcategoria)) {
+                        return product.subcategoria.includes('argollas');
+                    }
+                    return /\b(argolla|argollas|liso|sin dise[ñn]o)\b/.test(text);
+                }
+
+                
+                if (Array.isArray(product.subcategoria) && product.subcategoria.length > 0) {
+                    return product.subcategoria.includes(subfilter);
+                }
+                if (typeof product.subcategoria === 'string' && product.subcategoria.trim() !== '') {
+                    return product.subcategoria.split(',').map((s) => s.trim()).includes(subfilter);
+                }
+
+                
+                if (category === 'anillos') {
+                    if (subfilter === 'hombres') return /\b(hombre|hombres|masculino|caballero|rolex)\b/.test(text);
+                    if (subfilter === 'mujeres') return /\b(mujer|mujeres|femenino|femenina|coraz[oó]n|promesa|aurora|rosado|esmeralda)\b/.test(text);
+                    if (subfilter === 'tejidos') return /\b(tejido|tejidos|trenzado|eslab[oó]n|cubano)\b/.test(text);
+                }
+
+                if (category === 'manillas') {
+                    if (subfilter === 'tejidas') return /\b(tejida|tejidas|tejido|escalera|cubano|veneciano|3x1)\b/.test(text);
+                    if (subfilter === 'hombre') return /\b(hombre|hombres|masculino|caballero)\b/.test(text);
+                    if (subfilter === 'mujer') return /\b(mujer|mujeres|femenino|femenina|delicada|balines)\b/.test(text);
+                }
+
+                if (category === 'cadenas') {
+                    if (subfilter === 'masculina') return /\b(masculina|masculino|hombre|hombres|cubano|gruesa|5\s*mm|60\s*cm)\b/.test(text);
+                    if (subfilter === 'femenina') return /\b(femenina|femenino|mujer|mujeres|cam[aá]ndula|rosario|coraz[oó]n|45\s*cm)\b/.test(text);
+                    if (subfilter === 'unisex') return /\b(unisex|vers[aá]til|cl[aá]sico|veneciano|3x1|cubano)\b/.test(text);
+                    if (subfilter === 'bebe_grandes') return /\b(beb[eé]|bb|niño|niña|pequeña|grande|grandes|larga|65\s*cm|70\s*cm)\b/.test(text);
+                }
+
+                if (category === 'dijes') {
+                    if (subfilter === 'iniciales') return /\b(inicial|iniciales|letra|letras|nombre|personalizada|personalizado)\b/.test(text);
+                    if (subfilter === 'crucifijo') return /\b(crucifijo|cruz|cristo|fe|religioso)\b/.test(text);
+                    if (subfilter === 'placa') return /\b(placa|placas|medalla|identificaci[oó]n)\b/.test(text);
+                }
+
+                if (category === 'aretes') {
+                    if (subfilter === 'candongas') return /\b(candonga|candongas|argolla|argollas)\b/.test(text);
+                    if (subfilter === 'halo') return /\b(halo|microcircones|alrededor)\b/.test(text);
+                    if (subfilter === 'broche_mariposa') return /\b(mariposa|seguro de mariposa|broche mariposa)\b/.test(text);
+                    if (subfilter === 'broche_rosca') return /\b(rosca|seguro de rosca|broche rosca|broche de rosca)\b/.test(text);
+                    if (subfilter === 'topos') return /\b(topo|topos|minimalista|xl|pequeños|medianos)\b/.test(text);
+                }
+
+                return false;
+            }
+
+            let warrantyItems = [];
+            let currentCategory = 'todos';
+            let currentSubfilter = 'todos';
+            let currentSearch = '';
 
             const observer = new IntersectionObserver(
                 (entries) => {
@@ -210,18 +343,54 @@
                 { threshold: 0.1 }
             );
 
-            try {
-                const response = await fetch('garantias-productos.json');
-                if (!response.ok) throw new Error('Error al cargar garantias-productos.json');
-                const products = await response.json();
-                renderWarrantyProducts(products);
-            } catch (error) {
-                console.warn('No se pudo cargar garantias-productos.json:', error);
-                grid.innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: var(--text-muted);">Consulta la garantía de tu pieza directamente por WhatsApp.</p>';
+            function renderSubfilters() {
+                if (!subfiltersBar) return;
+                const options = CATEGORY_SUBFILTERS[currentCategory];
+                if (!options) {
+                    subfiltersBar.style.display = 'none';
+                    subfiltersBar.innerHTML = '';
+                    return;
+                }
+                subfiltersBar.style.display = 'flex';
+                subfiltersBar.innerHTML = `<span class="subfilters-label">Estilo:</span>` + options
+                    .map(
+                        (opt) => `<button type="button" class="subfilter-btn ${currentSubfilter === opt.id ? 'active' : ''}" data-subfilter="${opt.id}">${opt.label}</button>`
+                    )
+                    .join('');
+
+                subfiltersBar.querySelectorAll('.subfilter-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        currentSubfilter = btn.dataset.subfilter;
+                        renderSubfilters();
+                        applyFilters();
+                    });
+                });
+            }
+
+            function applyFilters() {
+                const term = currentSearch.trim().toLowerCase();
+                const filtered = warrantyItems.filter((item) => {
+                    const matchesCat = currentCategory === 'todos' || item.categoria === currentCategory;
+                    const matchesSub = currentCategory === 'todos' || matchesSubfilter(item, currentCategory, currentSubfilter);
+                    const matchesText =
+                        !term ||
+                        (item.nombre && item.nombre.toLowerCase().includes(term)) ||
+                        (item.categoria && item.categoria.toLowerCase().includes(term)) ||
+                        (item.detalles_material && item.detalles_material.toLowerCase().includes(term)) ||
+                        (item.garantia_producto && item.garantia_producto.toLowerCase().includes(term));
+
+                    return matchesCat && matchesSub && matchesText;
+                });
+                renderWarrantyProducts(filtered);
             }
 
             function renderWarrantyProducts(items) {
                 grid.innerHTML = '';
+                if (items.length === 0) {
+                    grid.innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: var(--text-muted); padding: 2rem;">No se encontraron piezas de garantía con ese filtro o búsqueda.</p>';
+                    return;
+                }
+
                 items.forEach((item, idx) => {
                     const card = document.createElement('article');
                     card.className = 'warranty-item-card fade-in-element';
@@ -239,6 +408,48 @@
                     grid.appendChild(card);
                     observer.observe(card);
                 });
+            }
+
+            categoryButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    categoryButtons.forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentCategory = btn.dataset.category;
+                    currentSubfilter = 'todos';
+                    renderSubfilters();
+                    applyFilters();
+                });
+            });
+
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    currentSearch = e.target.value;
+                    if (clearSearchBtn) {
+                        clearSearchBtn.style.display = currentSearch.length > 0 ? 'inline-block' : 'none';
+                    }
+                    applyFilters();
+                });
+            }
+
+            if (clearSearchBtn && searchInput) {
+                clearSearchBtn.addEventListener('click', () => {
+                    searchInput.value = '';
+                    currentSearch = '';
+                    clearSearchBtn.style.display = 'none';
+                    applyFilters();
+                    searchInput.focus();
+                });
+            }
+
+            try {
+                const response = await fetch('garantias-productos.json');
+                if (!response.ok) throw new Error('Error al cargar garantias-productos.json');
+                warrantyItems = await response.json();
+                renderSubfilters();
+                applyFilters();
+            } catch (error) {
+                console.warn('No se pudo cargar garantias-productos.json:', error);
+                grid.innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: var(--text-muted);">Consulta la garantía de tu pieza directamente por WhatsApp.</p>';
             }
         });
     </script>
