@@ -2,12 +2,111 @@ document.addEventListener('DOMContentLoaded', () => {
     const PHONE_NUMBER = "573052116530";
     const DEFAULT_WARRANTY = "Garantía de por vida sobre la autenticidad de la plata ley y 30 días por defectos de fabricación en broches, engastes o soldaduras.";
 
+    
+    const CATEGORY_SUBFILTERS = {
+        anillos: [
+            { id: 'todos', label: 'Todos' },
+            { id: 'hombres', label: 'Para hombres' },
+            { id: 'mujeres', label: 'Para mujeres' },
+            { id: 'tejidos', label: 'Tejidos' },
+            { id: 'argollas', label: 'Argollas' }
+        ],
+        manillas: [
+            { id: 'todos', label: 'Todas' },
+            { id: 'tejidas', label: 'Tejidas' },
+            { id: 'hombre', label: 'Para hombre' },
+            { id: 'mujer', label: 'Para mujer' }
+        ],
+        cadenas: [
+            { id: 'todos', label: 'Todas' },
+            { id: 'masculina', label: 'Masculinas' },
+            { id: 'femenina', label: 'Femeninas' },
+            { id: 'unisex', label: 'Unisex' },
+            { id: 'bebe_grandes', label: 'Bebé o grandes' }
+        ],
+        dijes: [
+            { id: 'todos', label: 'Todos' },
+            { id: 'iniciales', label: 'Con iniciales' },
+            { id: 'crucifijo', label: 'Crucifijo' },
+            { id: 'placa', label: 'Placa' }
+        ],
+        aretes: [
+            { id: 'todos', label: 'Todos' },
+            { id: 'candongas', label: 'Candongas' },
+            { id: 'halo', label: 'Tipo halo' },
+            { id: 'broche_mariposa', label: 'Broche mariposa' },
+            { id: 'broche_rosca', label: 'Broche rosca' },
+            { id: 'topos', label: 'Topos' }
+        ]
+    };
 
+    function matchesSubfilter(product, category, subfilter) {
+        if (!subfilter || subfilter === 'todos') return true;
+
+        const text = `${product.nombre || ''} ${product.descripcion || ''} ${product.detalles_material || ''}`.toLowerCase();
+
+        
+        if (category === 'anillos' && subfilter === 'argollas') {
+            const esDeMujer = /\b(mujer|mujeres|femenino|femenina|coraz[oó]n|rosado|tornasol|esmeralda|halo)\b/.test(text);
+            if (esDeMujer) return false;
+            if (Array.isArray(product.subcategoria)) {
+                return product.subcategoria.includes('argollas');
+            }
+            return /\b(argolla|argollas|liso|sin dise[ñn]o)\b/.test(text);
+        }
+
+        
+        if (Array.isArray(product.subcategoria) && product.subcategoria.length > 0) {
+            return product.subcategoria.includes(subfilter);
+        }
+        if (typeof product.subcategoria === 'string' && product.subcategoria.trim() !== '') {
+            return product.subcategoria.split(',').map((s) => s.trim()).includes(subfilter);
+        }
+
+       
+        if (category === 'anillos') {
+            if (subfilter === 'hombres') return /\b(hombre|hombres|masculino|caballero|rolex)\b/.test(text);
+            if (subfilter === 'mujeres') return /\b(mujer|mujeres|femenino|femenina|coraz[oó]n|promesa|aurora|rosado|esmeralda)\b/.test(text);
+            if (subfilter === 'tejidos') return /\b(tejido|tejidos|trenzado|eslab[oó]n|cubano)\b/.test(text);
+        }
+
+        if (category === 'manillas') {
+            if (subfilter === 'tejidas') return /\b(tejida|tejidas|tejido|escalera|cubano|veneciano|3x1)\b/.test(text);
+            if (subfilter === 'hombre') return /\b(hombre|hombres|masculino|caballero)\b/.test(text);
+            if (subfilter === 'mujer') return /\b(mujer|mujeres|femenino|femenina|delicada|balines)\b/.test(text);
+        }
+
+        if (category === 'cadenas') {
+            if (subfilter === 'masculina') return /\b(masculina|masculino|hombre|hombres|cubano|gruesa|5\s*mm|60\s*cm)\b/.test(text);
+            if (subfilter === 'femenina') return /\b(femenina|femenino|mujer|mujeres|cam[aá]ndula|rosario|coraz[oó]n|45\s*cm)\b/.test(text);
+            if (subfilter === 'unisex') return /\b(unisex|vers[aá]til|cl[aá]sico|veneciano|3x1|cubano)\b/.test(text);
+            if (subfilter === 'bebe_grandes') return /\b(beb[eé]|bb|niño|niña|pequeña|grande|grandes|larga|65\s*cm|70\s*cm)\b/.test(text);
+        }
+
+        if (category === 'dijes') {
+            if (subfilter === 'iniciales') return /\b(inicial|iniciales|letra|letras|nombre|personalizada|personalizado)\b/.test(text);
+            if (subfilter === 'crucifijo') return /\b(crucifijo|cruz|cristo|fe|religioso)\b/.test(text);
+            if (subfilter === 'placa') return /\b(placa|placas|medalla|identificaci[oó]n)\b/.test(text);
+        }
+
+        if (category === 'aretes') {
+            if (subfilter === 'candongas') return /\b(candonga|candongas|argolla|argollas)\b/.test(text);
+            if (subfilter === 'halo') return /\b(halo|microcircones|alrededor)\b/.test(text);
+            if (subfilter === 'broche_mariposa') return /\b(mariposa|seguro de mariposa|broche mariposa)\b/.test(text);
+            if (subfilter === 'broche_rosca') return /\b(rosca|seguro de rosca|broche rosca|broche de rosca)\b/.test(text);
+            if (subfilter === 'topos') return /\b(topo|topos|minimalista|xl|pequeños|medianos)\b/.test(text);
+        }
+
+        return false;
+    }
+
+   
     const fallbackProducts = [
         {
             id: 1,
             nombre: "Arete con circón rosado",
             categoria: "aretes",
+            subcategoria: ["broche_rosca", "topos"],
             precio: 23000,
             imagen: "Aretes.png/Aretes_rosa_broche_rosca.jpeg",
             disponible: true,
@@ -19,6 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 2,
             nombre: "Anillo Masculino Rolex Circones Blancos – Plata 925",
             categoria: "anillos",
+            subcategoria: ["hombres"],
             precio: 87000,
             imagen: "Anillos.png/Anillo_hombre_rolex_plata_piedras_blancas_oro.jpeg",
             disponible: true,
@@ -30,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 3,
             nombre: "Aretes Topo Circón Blanco XL – Plata 925",
             categoria: "aretes",
+            subcategoria: ["topos", "broche_mariposa"],
             precio: 37000,
             imagen: "Aretes.png/Aretes_blancos_redondos_xl.jpeg",
             disponible: true,
@@ -41,6 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 4,
             nombre: "Cadena Tejido Cubano 50cm – Plata Italiana",
             categoria: "cadenas",
+            subcategoria: ["masculina", "unisex"],
             precio: 110000,
             imagen: "Cadenas.png/cadena_tejidocubano_delgada_5mm.jpeg",
             disponible: true,
@@ -53,10 +155,12 @@ document.addEventListener('DOMContentLoaded', () => {
     let products = [];
     let cart = [];
     let currentCategory = 'todos';
+    let currentSubfilter = 'todos';
     let currentSearch = '';
 
     const productGrid = document.getElementById('product-grid');
     const filterButtons = document.querySelectorAll('.filter-btn');
+    const subfiltersBar = document.getElementById('subfilters-bar');
     const searchInput = document.getElementById('search-input');
     const clearSearchBtn = document.getElementById('clear-search-btn');
 
@@ -72,7 +176,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const detailClose = document.getElementById('detail-close');
     const detailModalBody = document.getElementById('detail-modal-body');
     const toastContainer = document.getElementById('toast-container');
-
 
     const observer = new IntersectionObserver(
         (entries) => {
@@ -94,6 +197,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
     observeElements();
 
+    function renderSubfilters() {
+        if (!subfiltersBar) return;
+        const options = CATEGORY_SUBFILTERS[currentCategory];
+
+        if (!options) {
+            subfiltersBar.style.display = 'none';
+            subfiltersBar.innerHTML = '';
+            return;
+        }
+
+        subfiltersBar.style.display = 'flex';
+        subfiltersBar.innerHTML = `<span class="subfilters-label">Estilo:</span>` + options
+            .map(
+                (opt) => `<button type="button" class="subfilter-btn ${currentSubfilter === opt.id ? 'active' : ''}" data-subfilter="${opt.id}">${opt.label}</button>`
+            )
+            .join('');
+
+        subfiltersBar.querySelectorAll('.subfilter-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                currentSubfilter = btn.dataset.subfilter;
+                renderSubfilters();
+                applyFilters();
+            });
+        });
+    }
+
     async function loadProducts() {
         try {
             const response = await fetch('data.json');
@@ -104,6 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
             console.warn('Usando catálogo de respaldo local.', error);
             products = fallbackProducts;
         }
+        renderSubfilters();
         applyFilters();
     }
 
@@ -112,6 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const filtered = products.filter((p) => {
             const matchesCategory = currentCategory === 'todos' || p.categoria === currentCategory;
+            const matchesSub = currentCategory === 'todos' || matchesSubfilter(p, currentCategory, currentSubfilter);
             const matchesSearch =
                 !term ||
                 p.nombre.toLowerCase().includes(term) ||
@@ -119,7 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 (p.descripcion && p.descripcion.toLowerCase().includes(term)) ||
                 (p.detalles_material && p.detalles_material.toLowerCase().includes(term));
 
-            return matchesCategory && matchesSearch;
+            return matchesCategory && matchesSub && matchesSearch;
         });
 
         renderProducts(filtered);
@@ -131,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (items.length === 0) {
             productGrid.innerHTML =
-                '<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 2.5rem 1rem;">No encontramos piezas que coincidan con tu búsqueda. Intenta con otra palabra o categoría.</p>';
+                '<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 2.5rem 1rem;">No encontramos piezas con ese filtro o búsqueda. Prueba con otro estilo o categoría.</p>';
             return;
         }
 
@@ -242,6 +373,8 @@ document.addEventListener('DOMContentLoaded', () => {
             filterButtons.forEach((btn) => btn.classList.remove('active'));
             button.classList.add('active');
             currentCategory = button.dataset.category;
+            currentSubfilter = 'todos';
+            renderSubfilters();
             applyFilters();
         });
     });
