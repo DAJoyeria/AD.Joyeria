@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A.D Platería | Alta Joyería en Plata Ley 925</title>
- 
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 </head>
 <body>
 
-
+    
     <header class="header">
         <nav class="nav-container" aria-label="Navegación principal">
             <a href="#inicio" class="logo-link" aria-label="A.D Platería Inicio">
@@ -33,17 +33,17 @@
         </nav>
     </header>
 
- 
+    
     <section id="inicio" class="hero">
         <div class="hero-content fade-in-element visible">
             <span class="hero-eyebrow">Plata Ley 925 Certificada</span>
-            <h1>Elegancia  en Plata Ley</h1>
+            <h1>Elegancia Atemporal en Plata Ley</h1>
             <p>Piezas seleccionadas con acabados de precisión y brillo duradero, pensadas para acompañar tu estilo cada día.</p>
             <a href="#catalogo" class="btn btn-silver">Explorar Colección</a>
         </div>
     </section>
 
- 
+    
     <section id="catalogo" class="catalog-section">
         <div class="section-header fade-in-element">
             <h2>Nuestra Colección</h2>
@@ -60,7 +60,10 @@
             <button type="button" class="filter-btn" data-category="dijes">Dijes</button>
         </div>
 
-       
+        
+        <div class="subfilters-bar" id="subfilters-bar" style="display: none;" aria-label="Filtrar por estilo"></div>
+
+        
         <div class="search-bar-wrapper fade-in-element visible">
             <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass search-icon"></i>
@@ -81,7 +84,7 @@
         </div>
     </section>
 
-   
+    
     <section id="relojes" class="special-section">
         <div class="coming-soon-card fade-in-element">
             <div class="badge-silver">Edición Próxima</div>
@@ -89,8 +92,8 @@
             <p>Estamos ultimando los detalles de nuestra próxima colección de relojería, diseñada bajo los mismos estándares de estética y precisión de A.D Platería.</p>
         </div>
     </section>
+
     
-   
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-brand">
@@ -144,7 +147,7 @@
         </div>
     </div>
 
-  
+    
     <div class="product-modal" id="product-detail-modal" role="dialog" aria-modal="true">
         <div class="product-modal-content">
             <button type="button" class="close-btn" id="detail-close" aria-label="Cerrar detalles">&times;</button>
@@ -152,7 +155,7 @@
         </div>
     </div>
 
- 
+    
     <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
     <script src="script.js"></script>
