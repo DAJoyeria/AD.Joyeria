@@ -169,5 +169,14 @@
     "imagen": "Anillos.png/Anillo_hombre_rolex_plata_piedras_blancas_oro.jpeg",
     "detalles_material": "Plata Ley 925 estilo sello Rolex con motivo central dorado y contorno de piedras blancas brillantes.",
     "garantia_producto": "Garantía de por vida sobre la autenticidad de la plata ley. 30 días por defectos de fábrica en broches, engastes o soldaduras."
+  },
+  {
+    "id": 20,
+    "nombre": "Tobillera en Plata 925 con Dijes Árbol de la Vida y Plumas",
+    "categoria": "tobilleras",
+    "subcategoria": ["femeninas"],
+    "imagen": "tobilleras.png/tobillera_mujer_W52.jpeg",
+    "detalles_material": "Plata Ley 925 con cadena de eslabones alargados delgados y dijes colgantes de Árbol de la Vida y plumas con acabado pulido brillante.",
+    "garantia_producto": "Garantía de por vida sobre la autenticidad de la plata ley. 30 días por defectos de fábrica en broches, argollas de unión o soldaduras."
   }
 ]
