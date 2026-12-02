@@ -11,32 +11,32 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .warranty-container {
-            max-width: 1240px;
-            margin: 3.5rem auto;
+            max-width: 1260px;
+            margin: 4rem auto;
             padding: 0 1.5rem;
         }
         .warranty-hero {
             text-align: center;
-            margin-bottom: 2.8rem;
+            margin-bottom: 3rem;
         }
         .warranty-hero h1 {
-            font-size: 2.6rem;
+            font-size: 2.65rem;
             margin-bottom: 0.8rem;
         }
         .general-policy-card {
             background: #fff;
             border: 1px solid var(--silver-light);
-            border-radius: 14px;
-            padding: 2.2rem;
+            border-radius: var(--radius-lg);
+            padding: 2.3rem;
             box-shadow: var(--shadow-soft);
-            margin-bottom: 3.5rem;
+            margin-bottom: 3.8rem;
         }
         .general-policy-card h3 {
             font-size: 1.45rem;
             margin-bottom: 0.9rem;
             display: flex;
             align-items: center;
-            gap: 0.7rem;
+            gap: 0.75rem;
         }
         .general-policy-card h3 i {
             color: var(--silver-dark);
@@ -52,14 +52,14 @@
         }
         .warranty-product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 1.75rem;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 2rem;
             margin-top: 2rem;
         }
         .warranty-item-card {
             background: #fff;
             border: 1px solid var(--silver-light);
-            border-radius: 12px;
+            border-radius: var(--radius-md);
             overflow: hidden;
             box-shadow: var(--shadow-soft);
             display: flex;
@@ -69,6 +69,7 @@
         .warranty-item-card:hover {
             transform: translateY(-5px);
             box-shadow: var(--shadow-elevated);
+            border-color: var(--silver-base);
         }
         .warranty-item-img {
             width: 100%;
@@ -76,20 +77,20 @@
             object-fit: cover;
         }
         .warranty-item-info {
-            padding: 1.15rem;
+            padding: 1.25rem;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
         }
         .warranty-item-info h4 {
-            font-size: 1rem;
-            line-height: 1.3;
-            margin-bottom: 0.6rem;
+            font-size: 1.02rem;
+            line-height: 1.32;
+            margin-bottom: 0.65rem;
         }
         .warranty-box {
             background: var(--bg-secondary);
-            padding: 0.75rem;
-            border-radius: 8px;
+            padding: 0.8rem;
+            border-radius: var(--radius-sm);
             font-size: 0.8rem;
             color: var(--text-muted);
             margin-top: auto;
@@ -97,32 +98,33 @@
         }
         .back-home {
             text-align: center;
-            margin: 3.5rem 0 1.5rem;
+            margin: 3.8rem 0 1.5rem;
         }
         @media (max-width: 768px) {
             .warranty-container {
-                margin: 2.2rem auto;
-                padding: 0 0.9rem;
+                margin: 2.5rem auto;
+                padding: 0 1rem;
             }
             .warranty-hero h1 {
                 font-size: 1.95rem;
             }
             .general-policy-card {
-                padding: 1.4rem;
+                padding: 1.5rem;
+                margin-bottom: 2.5rem;
             }
             .warranty-product-grid {
                 grid-template-columns: repeat(2, 1fr);
-                gap: 0.75rem;
+                gap: 0.9rem;
             }
             .warranty-item-info {
-                padding: 0.75rem;
+                padding: 0.85rem;
             }
             .warranty-item-info h4 {
-                font-size: 0.86rem;
+                font-size: 0.88rem;
             }
             .warranty-box {
                 font-size: 0.72rem;
-                padding: 0.6rem;
+                padding: 0.65rem;
             }
         }
     </style>
@@ -173,11 +175,12 @@
             <button type="button" class="filter-btn" data-category="aretes">Aretes</button>
             <button type="button" class="filter-btn" data-category="anillos">Anillos</button>
             <button type="button" class="filter-btn" data-category="dijes">Dijes</button>
+            <button type="button" class="filter-btn" data-category="tobilleras">Tobilleras</button>
         </div>
 
         <div class="subfilters-bar" id="warranty-subfilters-bar" style="display: none;" aria-label="Filtrar garantía por estilo"></div>
 
-       
+        
         <div class="search-bar-wrapper fade-in-element visible">
             <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass search-icon"></i>
@@ -263,15 +266,20 @@
                     { id: 'broche_mariposa', label: 'Broche mariposa' },
                     { id: 'broche_rosca', label: 'Broche rosca' },
                     { id: 'topos', label: 'Topos' }
+                ],
+                tobilleras: [
+                    { id: 'todos', label: 'Todas' },
+                    { id: 'tejidas', label: 'Tejidas' },
+                    { id: 'masculinas', label: 'Masculinas' },
+                    { id: 'femeninas', label: 'Femeninas' }
                 ]
             };
 
             function matchesSubfilter(product, category, subfilter) {
                 if (!subfilter || subfilter === 'todos') return true;
 
-                const text = `${product.nombre || ''} ${product.descripcion || ''} ${product.detalles_material || ''}`.toLowerCase();
+                const text = `${product.nombre || ''} ${product.detalles_material || ''} ${product.garantia_producto || ''}`.toLowerCase();
 
-               
                 if (category === 'anillos' && subfilter === 'argollas') {
                     const esDeMujer = /\b(mujer|mujeres|femenino|femenina|coraz[oó]n|rosado|tornasol|esmeralda|halo)\b/.test(text);
                     if (esDeMujer) return false;
@@ -281,7 +289,6 @@
                     return /\b(argolla|argollas|liso|sin dise[ñn]o)\b/.test(text);
                 }
 
-                
                 if (Array.isArray(product.subcategoria) && product.subcategoria.length > 0) {
                     return product.subcategoria.includes(subfilter);
                 }
@@ -289,38 +296,38 @@
                     return product.subcategoria.split(',').map((s) => s.trim()).includes(subfilter);
                 }
 
-                
                 if (category === 'anillos') {
                     if (subfilter === 'hombres') return /\b(hombre|hombres|masculino|caballero|rolex)\b/.test(text);
-                    if (subfilter === 'mujeres') return /\b(mujer|mujeres|femenino|femenina|coraz[oó]n|promesa|aurora|rosado|esmeralda)\b/.test(text);
+                    if (subfilter === 'mujeres') return /\b(mujer|mujeres|femenino|femenina|coraz[oó]n|rosado|tornasol|esmeralda)\b/.test(text);
                     if (subfilter === 'tejidos') return /\b(tejido|tejidos|trenzado|eslab[oó]n|cubano)\b/.test(text);
                 }
-
                 if (category === 'manillas') {
                     if (subfilter === 'tejidas') return /\b(tejida|tejidas|tejido|escalera|cubano|veneciano|3x1)\b/.test(text);
                     if (subfilter === 'hombre') return /\b(hombre|hombres|masculino|caballero)\b/.test(text);
                     if (subfilter === 'mujer') return /\b(mujer|mujeres|femenino|femenina|delicada|balines)\b/.test(text);
                 }
-
                 if (category === 'cadenas') {
-                    if (subfilter === 'masculina') return /\b(masculina|masculino|hombre|hombres|cubano|gruesa|5\s*mm|60\s*cm)\b/.test(text);
-                    if (subfilter === 'femenina') return /\b(femenina|femenino|mujer|mujeres|cam[aá]ndula|rosario|coraz[oó]n|45\s*cm)\b/.test(text);
+                    if (subfilter === 'masculina') return /\b(masculina|masculino|hombre|hombres|cubano|5\s*mm)\b/.test(text);
+                    if (subfilter === 'femenina') return /\b(femenina|femenino|mujer|mujeres|cam[aá]ndula|delgada|3x1)\b/.test(text);
                     if (subfilter === 'unisex') return /\b(unisex|vers[aá]til|cl[aá]sico|veneciano|3x1|cubano)\b/.test(text);
-                    if (subfilter === 'bebe_grandes') return /\b(beb[eé]|bb|niño|niña|pequeña|grande|grandes|larga|65\s*cm|70\s*cm)\b/.test(text);
+                    if (subfilter === 'bebe_grandes') return /\b(beb[eé]|bb|niño|niña|pequeña|grande|grandes|larga)\b/.test(text);
                 }
-
                 if (category === 'dijes') {
-                    if (subfilter === 'iniciales') return /\b(inicial|iniciales|letra|letras|nombre|personalizada|personalizado)\b/.test(text);
-                    if (subfilter === 'crucifijo') return /\b(crucifijo|cruz|cristo|fe|religioso)\b/.test(text);
-                    if (subfilter === 'placa') return /\b(placa|placas|medalla|identificaci[oó]n)\b/.test(text);
+                    if (subfilter === 'iniciales') return /\b(inicial|iniciales|letra|letras|personalizada|personalizado)\b/.test(text);
+                    if (subfilter === 'crucifijo') return /\b(crucifijo|cruz|cristo|fe)\b/.test(text);
+                    if (subfilter === 'placa') return /\b(placa|placas|medalla)\b/.test(text);
                 }
-
                 if (category === 'aretes') {
                     if (subfilter === 'candongas') return /\b(candonga|candongas|argolla|argollas)\b/.test(text);
-                    if (subfilter === 'halo') return /\b(halo|microcircones|alrededor)\b/.test(text);
-                    if (subfilter === 'broche_mariposa') return /\b(mariposa|seguro de mariposa|broche mariposa)\b/.test(text);
-                    if (subfilter === 'broche_rosca') return /\b(rosca|seguro de rosca|broche rosca|broche de rosca)\b/.test(text);
-                    if (subfilter === 'topos') return /\b(topo|topos|minimalista|xl|pequeños|medianos)\b/.test(text);
+                    if (subfilter === 'halo') return /\b(halo|microcircones)\b/.test(text);
+                    if (subfilter === 'broche_mariposa') return /\b(mariposa|broche mariposa)\b/.test(text);
+                    if (subfilter === 'broche_rosca') return /\b(rosca|seguro de rosca|broche rosca)\b/.test(text);
+                    if (subfilter === 'topos') return /\b(topo|topos|xl|pequeños|medianos)\b/.test(text);
+                }
+                if (category === 'tobilleras') {
+                    if (subfilter === 'tejidas') return /\b(tejida|tejidas|tejido|escalera|cubano|veneciano|3x1)\b/.test(text);
+                    if (subfilter === 'masculinas') return /\b(masculina|masculinas|masculino|hombre|hombres|caballero)\b/.test(text);
+                    if (subfilter === 'femeninas') return /\b(femenina|femeninas|femenino|mujer|mujeres|cascabeles|dije|dijes|delicada)\b/.test(text);
                 }
 
                 return false;
@@ -352,11 +359,14 @@
                     return;
                 }
                 subfiltersBar.style.display = 'flex';
-                subfiltersBar.innerHTML = `<span class="subfilters-label">Estilo:</span>` + options
-                    .map(
-                        (opt) => `<button type="button" class="subfilter-btn ${currentSubfilter === opt.id ? 'active' : ''}" data-subfilter="${opt.id}">${opt.label}</button>`
-                    )
-                    .join('');
+                subfiltersBar.innerHTML =
+                    `<span class="subfilters-label">Estilo:</span>` +
+                    options
+                        .map(
+                            (opt) =>
+                                `<button type="button" class="subfilter-btn ${currentSubfilter === opt.id ? 'active' : ''}" data-subfilter="${opt.id}">${opt.label}</button>`
+                        )
+                        .join('');
 
                 subfiltersBar.querySelectorAll('.subfilter-btn').forEach((btn) => {
                     btn.addEventListener('click', () => {
@@ -387,7 +397,11 @@
             function renderWarrantyProducts(items) {
                 grid.innerHTML = '';
                 if (items.length === 0) {
-                    grid.innerHTML = '<p style="text-align: center; grid-column: 1/-1; color: var(--text-muted); padding: 2rem;">No se encontraron piezas de garantía con ese filtro o búsqueda.</p>';
+                    grid.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem 1.5rem; background: var(--bg-surface); border: 1px solid var(--silver-light); border-radius: var(--radius-md); max-width: 520px; margin: 0 auto;">
+                            <p style="color: var(--text-muted); font-size: 0.92rem;">No se encontraron piezas de garantía con ese filtro o búsqueda.</p>
+                        </div>
+                    `;
                     return;
                 }
 
