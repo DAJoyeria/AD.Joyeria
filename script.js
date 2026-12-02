@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const PHONE_NUMBER = "573052116530";
     const DEFAULT_WARRANTY = "Garantía de por vida sobre la autenticidad de la plata ley y 30 días por defectos de fabricación en broches, engastes o soldaduras.";
 
-    
+
     const CATEGORY_SUBFILTERS = {
         anillos: [
             { id: 'todos', label: 'Todos' },
@@ -37,6 +37,12 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'broche_mariposa', label: 'Broche mariposa' },
             { id: 'broche_rosca', label: 'Broche rosca' },
             { id: 'topos', label: 'Topos' }
+        ],
+        tobilleras: [
+            { id: 'todos', label: 'Todas' },
+            { id: 'tejidas', label: 'Tejidas' },
+            { id: 'masculinas', label: 'Masculinas' },
+            { id: 'femeninas', label: 'Femeninas' }
         ]
     };
 
@@ -45,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const text = `${product.nombre || ''} ${product.descripcion || ''} ${product.detalles_material || ''}`.toLowerCase();
 
-        
+   
         if (category === 'anillos' && subfilter === 'argollas') {
             const esDeMujer = /\b(mujer|mujeres|femenino|femenina|coraz[oó]n|rosado|tornasol|esmeralda|halo)\b/.test(text);
             if (esDeMujer) return false;
@@ -55,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return /\b(argolla|argollas|liso|sin dise[ñn]o)\b/.test(text);
         }
 
-        
+       
         if (Array.isArray(product.subcategoria) && product.subcategoria.length > 0) {
             return product.subcategoria.includes(subfilter);
         }
@@ -63,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return product.subcategoria.split(',').map((s) => s.trim()).includes(subfilter);
         }
 
-       
+        
         if (category === 'anillos') {
             if (subfilter === 'hombres') return /\b(hombre|hombres|masculino|caballero|rolex)\b/.test(text);
             if (subfilter === 'mujeres') return /\b(mujer|mujeres|femenino|femenina|coraz[oó]n|promesa|aurora|rosado|esmeralda)\b/.test(text);
@@ -97,10 +103,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (subfilter === 'topos') return /\b(topo|topos|minimalista|xl|pequeños|medianos)\b/.test(text);
         }
 
+        if (category === 'tobilleras') {
+            if (subfilter === 'tejidas') return /\b(tejida|tejidas|tejido|escalera|cubano|veneciano|3x1)\b/.test(text);
+            if (subfilter === 'masculinas') return /\b(masculina|masculinas|masculino|hombre|hombres|caballero)\b/.test(text);
+            if (subfilter === 'femeninas') return /\b(femenina|femeninas|femenino|mujer|mujeres|cascabeles|dije|dijes|delicada)\b/.test(text);
+        }
+
         return false;
     }
 
-   
     const fallbackProducts = [
         {
             id: 1,
@@ -208,11 +219,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         subfiltersBar.style.display = 'flex';
-        subfiltersBar.innerHTML = `<span class="subfilters-label">Estilo:</span>` + options
-            .map(
-                (opt) => `<button type="button" class="subfilter-btn ${currentSubfilter === opt.id ? 'active' : ''}" data-subfilter="${opt.id}">${opt.label}</button>`
-            )
-            .join('');
+        subfiltersBar.innerHTML =
+            `<span class="subfilters-label">Estilo:</span>` +
+            options
+                .map(
+                    (opt) =>
+                        `<button type="button" class="subfilter-btn ${currentSubfilter === opt.id ? 'active' : ''}" data-subfilter="${opt.id}">${opt.label}</button>`
+                )
+                .join('');
 
         subfiltersBar.querySelectorAll('.subfilter-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -261,8 +275,16 @@ document.addEventListener('DOMContentLoaded', () => {
         productGrid.innerHTML = '';
 
         if (items.length === 0) {
-            productGrid.innerHTML =
-                '<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 2.5rem 1rem;">No encontramos piezas con ese filtro o búsqueda. Prueba con otro estilo o categoría.</p>';
+            productGrid.innerHTML = `
+                <div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1.5rem; background: var(--bg-surface); border: 1px solid var(--silver-light); border-radius: var(--radius-md); max-width: 540px; margin: 0 auto;">
+                    <i class="fa-solid fa-gem" style="font-size: 1.5rem; color: var(--silver-dark); margin-bottom: 0.75rem; display: block;"></i>
+                    <h3 style="font-size: 1.2rem; margin-bottom: 0.4rem;">Próximamente más piezas</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.2rem;">Aún no hay referencias publicadas en este filtro o búsqueda. Escríbenos por WhatsApp si buscas un diseño en especial.</p>
+                    <a href="https://wa.me/${PHONE_NUMBER}" target="_blank" rel="noopener noreferrer" class="btn btn-silver" style="padding: 0.65rem 1.4rem; font-size: 0.72rem;">
+                        <i class="fa-brands fa-whatsapp"></i> Consultar Disponibilidad
+                    </a>
+                </div>
+            `;
             return;
         }
 
