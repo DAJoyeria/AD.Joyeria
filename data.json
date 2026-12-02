@@ -111,7 +111,7 @@
     "id": 10,
     "nombre": "Rosario / Camándula de Balines en Plata 925",
     "categoria": "cadenas",
-    "subcategoria": ["femenina", "unisex", "hombres"],
+    "subcategoria": ["unisex", "masculina"],
     "precio": 120000,
     "imagen": "Cadenas.png/Cadena_camandula_mediana.jpeg",
     "disponible": true,
@@ -219,12 +219,24 @@
     "id": 19,
     "nombre": "Cadena Tejido 3x1 Delgada – Plata 925",
     "categoria": "cadenas",
-    "subcategoria": ["unisex", "hombres"],
+    "subcategoria": ["unisex", "masculina"],
     "precio": 85000,
     "imagen": "Cadenas.png/cadena_tejido3x1_plata_pequeña.jpeg",
     "disponible": true,
     "descripcion": "Ligera, versátil y con el encanto del diseño clásico. Esta cadena con tejido tradicional 3x1 (tres eslabones cortos intercalados con uno alargado) en calibre delgado ofrece un brillo limpio y elegante, ideal para usar sola o combinar con dijes delicados.",
     "detalles_material": "Plata Ley 925 auténtica, hipoalergénica y libre de níquel, con acabado pulido brillante.",
+    "garantia_producto": ""
+  },
+  {
+    "id": 20,
+    "nombre": "Tobillera en Plata 925 con Dijes Árbol de la Vida y Plumas",
+    "categoria": "tobilleras",
+    "subcategoria": ["femeninas"],
+    "precio": 125000,
+    "imagen": "tobilleras.png/tobillera_mujer_W52.jpeg",
+    "disponible": true,
+    "descripcion": "Un toque sutil y femenino lleno de significado. Esta delicada tobillera para mujer está elaborada en auténtica Plata Ley 925 con eslabones rectangulares finos y dije central del Árbol de la Vida acompañado por pequeñas plumas colgantes en relieve. Su diseño ligero con acabado pulido brillante ofrece movimiento, frescura y comodidad, ideal para resaltar tu estilo diario o complementar looks de verano.",
+    "detalles_material": "Plata Ley 925 auténtica, hipoalergénica y libre de níquel, con cadena de eslabones alargados y dijes colgantes (Árbol de la Vida y plumas) en acabado pulido brillante.",
     "garantia_producto": ""
   }
 ]
