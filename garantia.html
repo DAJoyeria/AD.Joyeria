@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Garantía y Respaldo | A.D Platería</title>
+    <title>Garantía y Respaldo | Mooncruz</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -22,9 +22,10 @@
         .warranty-hero h1 {
             font-size: 2.65rem;
             margin-bottom: 0.8rem;
+            color: var(--text-light);
         }
         .general-policy-card {
-            background: #fff;
+            background: var(--bg-card);
             border: 1px solid var(--silver-light);
             border-radius: var(--radius-lg);
             padding: 2.3rem;
@@ -37,9 +38,10 @@
             display: flex;
             align-items: center;
             gap: 0.75rem;
+            color: var(--silver-bright);
         }
         .general-policy-card h3 i {
-            color: var(--silver-dark);
+            color: var(--silver-base);
         }
         .general-policy-card p,
         .general-policy-card ul {
@@ -57,7 +59,7 @@
             margin-top: 2rem;
         }
         .warranty-item-card {
-            background: #fff;
+            background: var(--bg-card);
             border: 1px solid var(--silver-light);
             border-radius: var(--radius-md);
             overflow: hidden;
@@ -86,15 +88,16 @@
             font-size: 1.02rem;
             line-height: 1.32;
             margin-bottom: 0.65rem;
+            color: var(--text-light);
         }
         .warranty-box {
-            background: var(--bg-secondary);
+            background: var(--bg-surface);
             padding: 0.8rem;
             border-radius: var(--radius-sm);
             font-size: 0.8rem;
             color: var(--text-muted);
             margin-top: auto;
-            border-left: 3px solid var(--text-dark);
+            border-left: 3px solid var(--silver-bright);
         }
         .back-home {
             text-align: center;
@@ -132,9 +135,13 @@
 <body>
 
     <header class="header">
-        <nav class="nav-container">
+        <nav class="nav-container" aria-label="Navegación de garantía">
             <a href="index.html" class="logo-link">
-                <img src="logo.png/Gemini_Generated_Image_99e41o99e41o99e4.jpg" alt="A.D Platería Logo" class="logo-img">
+                <img src="logo.png/WhatsApp Image 2026-12-10 at 7.16.01 PM.jpeg " alt="Mooncruz Joyería en Plata Logo" class="logo-img">
+                <span class="brand-wordmark">
+                    <span class="brand-name">Mooncruz</span>
+                    <span class="brand-sub">Joyería en Plata</span>
+                </span>
             </a>
             <ul class="nav-links">
                 <li><a href="index.html#inicio">Inicio</a></li>
@@ -148,14 +155,14 @@
     <main class="warranty-container">
         <div class="warranty-hero fade-in-element visible">
             <span class="hero-eyebrow">Certificación y Confianza</span>
-            <h1>Garantía y Calidad A.D</h1>
+            <h1>Garantía y Calidad Mooncruz</h1>
             <div class="silver-divider"></div>
             <p class="section-subtitle">Respaldo transparente en cada pieza elaborada en Plata Ley 925.</p>
         </div>
 
         <div class="general-policy-card fade-in-element visible">
             <h3><i class="fa-solid fa-shield-halved"></i> Políticas Generales de Garantía</h3>
-            <p>En <strong>A.D Platería</strong> cada joya pasa por revisión de calidad antes de su entrega para garantizar autenticidad, comodidad y durabilidad.</p>
+            <p>En <strong>Mooncruz</strong> cada joya pasa por revisión de calidad antes de su entrega para garantizar autenticidad, comodidad y durabilidad.</p>
             <ul>
                 <li><strong>Cobertura:</strong> Autenticidad de la Plata Ley 925 de por vida y 30 días calendario por defectos de fabricación o ensamble.</li>
                 <li><strong>Exclusiones:</strong> No aplica por golpes severos, tracción accidental, pérdida de la pieza o contacto con químicos abrasivos.</li>
@@ -180,7 +187,6 @@
 
         <div class="subfilters-bar" id="warranty-subfilters-bar" style="display: none;" aria-label="Filtrar garantía por estilo"></div>
 
-        
         <div class="search-bar-wrapper fade-in-element visible">
             <div class="search-box">
                 <i class="fa-solid fa-magnifying-glass search-icon"></i>
@@ -210,7 +216,7 @@
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-brand">
-                <h3>A.D Platería</h3>
+                <h3>Mooncruz</h3>
                 <p>Joyería en Plata Ley 925 con respaldo y distinción.</p>
             </div>
             <div class="footer-socials">
@@ -220,7 +226,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 A.D Platería. Todos los derechos reservados.</p>
+            <p>&copy; 2026 Mooncruz. Todos los derechos reservados.</p>
         </div>
     </footer>
 
@@ -415,7 +421,7 @@
                             <h4>${item.nombre}</h4>
                             <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">${item.detalles_material}</p>
                             <div class="warranty-box">
-                                <i class="fa-solid fa-shield-halved" style="color: var(--text-dark);"></i> ${item.garantia_producto}
+                                <i class="fa-solid fa-shield-halved" style="color: var(--silver-bright);"></i> ${item.garantia_producto}
                             </div>
                         </div>
                     `;
