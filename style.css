@@ -1,6 +1,4 @@
-/* ==========================================
-   1. VARIABLES & RESET (PALETA MOONCRUZ)
-   ========================================== */
+
 :root {
     --bg-primary: #070e18;
     --bg-secondary: #0c1726;
@@ -61,9 +59,7 @@ h1, h2, h3, h4 {
     letter-spacing: -0.015em;
 }
 
-/* ==========================================
-   2. ANIMACIONES DE ENTRADA
-   ========================================== */
+
 .fade-in-element {
     opacity: 0;
     transform: translateY(20px);
@@ -77,9 +73,7 @@ h1, h2, h3, h4 {
     transform: translateY(0);
 }
 
-/* ==========================================
-   3. HEADER & NAVEGACIÓN
-   ========================================== */
+
 .header {
     position: sticky;
     top: 0;
@@ -224,9 +218,7 @@ h1, h2, h3, h4 {
     transform: scale(1.25);
 }
 
-/* ==========================================
-   4. HERO SECTION
-   ========================================== */
+
 .hero {
     min-height: 76vh;
     background:
@@ -267,9 +259,7 @@ h1, h2, h3, h4 {
     max-width: 560px;
 }
 
-/* ==========================================
-   5. BOTONES CON BRILLO METÁLICO
-   ========================================== */
+
 .btn {
     display: inline-flex;
     align-items: center;
@@ -338,9 +328,7 @@ h1, h2, h3, h4 {
     transform: translateY(-2px);
 }
 
-/* ==========================================
-   6. CATÁLOGO, FILTROS, PROMOS Y BÚSQUEDA
-   ========================================== */
+
 .catalog-section {
     max-width: 1260px;
     margin: 5rem auto;
@@ -469,7 +457,7 @@ h1, h2, h3, h4 {
     }
 }
 
-/* Buscador */
+
 .search-bar-wrapper {
     display: flex;
     justify-content: center;
@@ -531,7 +519,7 @@ h1, h2, h3, h4 {
     color: var(--text-light);
 }
 
-/* Cuadrícula de Productos */
+
 .product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -684,9 +672,7 @@ h1, h2, h3, h4 {
     letter-spacing: 0.6px;
 }
 
-/* ==========================================
-   7. SECCIÓN ESPECIAL: RELOJES
-   ========================================== */
+
 .special-section {
     background: var(--bg-secondary);
     padding: 5.5rem 1.5rem;
@@ -738,9 +724,7 @@ h1, h2, h3, h4 {
     margin-bottom: 1rem;
 }
 
-/* ==========================================
-   8. MODALES (CARRITO & DETALLES)
-   ========================================== */
+
 .cart-modal,
 .product-modal {
     position: fixed;
@@ -964,9 +948,7 @@ h1, h2, h3, h4 {
     margin-bottom: 0.8rem;
 }
 
-/* ==========================================
-   9. NOTIFICACIONES TOAST
-   ========================================== */
+
 .toast-container {
     position: fixed;
     bottom: 20px;
@@ -1007,9 +989,7 @@ h1, h2, h3, h4 {
     }
 }
 
-/* ==========================================
-   10. FOOTER & RESPONSIVE
-   ========================================== */
+
 .footer {
     background: #050a12;
     color: var(--text-light);
