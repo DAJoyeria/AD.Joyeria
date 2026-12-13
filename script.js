@@ -45,6 +45,15 @@ document.addEventListener('DOMContentLoaded', () => {
         ]
     };
 
+    function getProductRef(product) {
+        const customRef = product.referencia ?? product.ref ?? product.codigo;
+        if (customRef !== undefined && customRef !== null && String(customRef).trim() !== '') {
+            return String(customRef).trim();
+        }
+        const paddedId = String(product.id ?? '').padStart(3, '0');
+        return `MC-${paddedId}`;
+    }
+
     function getPromoData(product) {
         const basePrice = Number(product.precio) || 0;
         const discountPct = Number(product.descuento_porcentaje) || 0;
@@ -138,13 +147,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function buildReserveUrl(product, finalPrice) {
-        const msg = `Hola *Mooncruz*, vi que la pieza *${product.nombre}* ($${finalPrice.toLocaleString('es-CO')}) aparece agotada en el catálogo y me gustaría *apartarla* cuando vuelva a estar disponible.`;
+        const ref = getProductRef(product);
+        const msg = `Hola *Mooncruz*, vi que la pieza *${product.nombre}* (Ref: *${ref}*, $${finalPrice.toLocaleString('es-CO')}) aparece agotada en el catálogo y me gustaría *apartarla* cuando vuelva a estar disponible.`;
         return `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
     const fallbackProducts = [
         {
             id: 1,
+            referencia: "AR-001",
             nombre: "Arete con circón rosado",
             categoria: "aretes",
             subcategoria: ["broche_rosca", "topos"],
@@ -253,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const filtered = products.filter((p) => {
             const promo = getPromoData(p);
+            const ref = getProductRef(p).toLowerCase();
             const matchesCategory =
                 currentCategory === 'todos' ||
                 (currentCategory === 'promociones' && promo.isPromo) ||
@@ -266,6 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const matchesSearch =
                 !term ||
                 p.nombre.toLowerCase().includes(term) ||
+                ref.includes(term) ||
                 (p.categoria && p.categoria.toLowerCase().includes(term)) ||
                 (p.descripcion && p.descripcion.toLowerCase().includes(term)) ||
                 (p.detalles_material && p.detalles_material.toLowerCase().includes(term)) ||
@@ -297,6 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         items.forEach((product, index) => {
             const promo = getPromoData(product);
+            const ref = getProductRef(product);
             const isSoldOut = product.disponible === false;
             const card = document.createElement('article');
             card.className = `product-card fade-in-element${isSoldOut ? ' is-sold-out' : ''}`;
@@ -315,6 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="product-info">
                     <span class="product-category-tag">${product.categoria || 'Plata 925'}</span>
                     <h3>${product.nombre}</h3>
+                    <div class="product-ref">Ref: <span>${ref}</span></div>
                     <div class="product-price-row">
                         <span class="product-price ${promo.isPromo && !isSoldOut ? 'is-promo' : ''}">$${promo.finalPrice.toLocaleString('es-CO')}</span>
                         ${promo.oldPrice > promo.finalPrice ? `<span class="product-old-price">$${promo.oldPrice.toLocaleString('es-CO')}</span>` : ''}
@@ -364,6 +379,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!product || !detailModalBody || !detailModal) return;
 
         const promo = getPromoData(product);
+        const ref = getProductRef(product);
         const isSoldOut = product.disponible === false;
         const warrantyText =
             product.garantia_producto && product.garantia_producto.trim() !== ''
@@ -387,6 +403,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <span class="product-category-tag">${product.categoria || 'Plata 925'}</span>
                 <h3 style="font-size:1.45rem;">${product.nombre}</h3>
+                <div class="product-ref" style="margin-top: 0.25rem; margin-bottom: 0.4rem;">Referencia: <span>${ref}</span></div>
                 <div class="product-price-row" style="margin: 0.35rem 0 1rem;">
                     <span class="modal-product-price ${promo.isPromo && !isSoldOut ? 'is-promo' : ''}" style="margin: 0;">$${promo.finalPrice.toLocaleString('es-CO')}</span>
                     ${promo.oldPrice > promo.finalPrice ? `<span class="product-old-price" style="font-size: 0.98rem;">$${promo.oldPrice.toLocaleString('es-CO')}</span>` : ''}
@@ -440,13 +457,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const promo = getPromoData(product);
         const unitPrice = promo.finalPrice;
+        const ref = getProductRef(product);
 
         const existing = cart.find((item) => item.id === id);
         if (existing) {
             existing.cantidad += 1;
             existing.precio = unitPrice;
+            existing.referencia = ref;
         } else {
-            cart.push({ ...product, precio: unitPrice, cantidad: 1 });
+            cart.push({ ...product, referencia: ref, precio: unitPrice, cantidad: 1 });
         }
 
         updateCartUI();
@@ -454,7 +473,7 @@ document.addEventListener('DOMContentLoaded', () => {
             cartCount.classList.add('bump');
             setTimeout(() => cartCount.classList.remove('bump'), 250);
         }
-        showToast(`Añadido a tu selección: ${product.nombre}`);
+        showToast(`Añadido (${ref}): ${product.nombre}`);
     };
 
     window.changeQuantity = function (id, delta) {
@@ -487,12 +506,14 @@ document.addEventListener('DOMContentLoaded', () => {
         cart.forEach((item) => {
             total += item.precio * item.cantidad;
             totalCount += item.cantidad;
+            const ref = getProductRef(item);
 
             const itemElement = document.createElement('div');
             itemElement.className = 'cart-item';
             itemElement.innerHTML = `
                 <div style="flex-grow: 1;">
                     <h4 style="font-size: 0.92rem; margin-bottom: 2px;">${item.nombre}</h4>
+                    <div style="font-size: 0.72rem; color: var(--silver-base); margin-bottom: 2px;">Ref: ${ref}</div>
                     <small style="color: var(--text-muted);">$${item.precio.toLocaleString('es-CO')} c/u</small>
                     <div class="cart-item-controls">
                         <button type="button" onclick="changeQuantity(${item.id}, -1)" aria-label="Disminuir cantidad">-</button>
@@ -561,7 +582,8 @@ document.addEventListener('DOMContentLoaded', () => {
             cart.forEach((item) => {
                 const sub = item.precio * item.cantidad;
                 total += sub;
-                message += `• ${item.nombre} (x${item.cantidad}) — $${sub.toLocaleString('es-CO')}\n`;
+                const ref = getProductRef(item);
+                message += `• *${item.nombre}* [Ref: *${ref}*] (x${item.cantidad}) — $${sub.toLocaleString('es-CO')}\n`;
             });
 
             message += `\n*Total estimado:* $${total.toLocaleString('es-CO')}`;
