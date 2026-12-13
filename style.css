@@ -1210,3 +1210,22 @@ h1, h2, h3, h4 {
         text-align: center;
     }
 }
+.product-ref {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.4px;
+    margin-bottom: 0.5rem;
+}
+
+.product-ref span {
+    color: var(--silver-bright);
+}
+
+@media (max-width: 768px) {
+    .product-ref {
+        font-size: 0.68rem;
+        margin-bottom: 0.4rem;
+    }
+}
