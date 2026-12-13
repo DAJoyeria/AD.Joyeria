@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "referencia": "AR-001",
     "nombre": "Arete con circon rosado",
     "categoria": "aretes",
     "subcategoria": ["broche_rosca", "topos"],
@@ -17,11 +18,12 @@
   },
   {
     "id": 2,
+    "referencia": "AN-002",
     "nombre": "Anillo Masculino Rolex Circones Blancos – Plata 925",
     "categoria": "anillos",
     "subcategoria": ["hombres"],
     "precio": 87000,
-    "precio_antes": 95000,
+    "precio_antes": 0,
     "descuento_porcentaje": 0,
     "en_promocion": false,
     "etiqueta_promo": "",
@@ -33,6 +35,7 @@
   },
   {
     "id": 3,
+    "referencia": "AR-003",
     "nombre": "Aretes Topo Circón Blanco XL – Plata 925",
     "categoria": "aretes",
     "subcategoria": ["topos", "broche_mariposa"],
@@ -49,11 +52,12 @@
   },
   {
     "id": 4,
+    "referencia": "CD-004",
     "nombre": "Cadena Tejido Cubano 50cm – Plata Italiana",
     "categoria": "cadenas",
     "subcategoria": ["masculina", "unisex"],
     "precio": 110000,
-    "precio_antes": 130000,
+    "precio_antes": 0,
     "descuento_porcentaje": 0,
     "en_promocion": false,
     "etiqueta_promo": "",
@@ -65,6 +69,7 @@
   },
   {
     "id": 5,
+    "referencia": "AN-005",
     "nombre": "Anillo Destello Rosado",
     "categoria": "anillos",
     "subcategoria": ["mujeres"],
@@ -81,6 +86,7 @@
   },
   {
     "id": 6,
+    "referencia": "DJ-006",
     "nombre": "Dije Crucifijo Plata 925 y Baño de Oro",
     "categoria": "dijes",
     "subcategoria": ["crucifijo"],
@@ -97,6 +103,7 @@
   },
   {
     "id": 7,
+    "referencia": "AR-007",
     "nombre": "Aretes Topo Mariposa con Circones Rosados",
     "categoria": "aretes",
     "subcategoria": ["broche_rosca", "topos"],
@@ -113,6 +120,7 @@
   },
   {
     "id": 8,
+    "referencia": "AN-008",
     "nombre": "Anillo Promesa Luz de Aurora",
     "categoria": "anillos",
     "subcategoria": ["mujeres"],
@@ -129,6 +137,7 @@
   },
   {
     "id": 9,
+    "referencia": "AR-009",
     "nombre": "Topo Cuadrado Brillante – Plata 925",
     "categoria": "aretes",
     "subcategoria": ["broche_mariposa", "topos"],
@@ -145,6 +154,7 @@
   },
   {
     "id": 10,
+    "referencia": "CD-010",
     "nombre": "Rosario / Camándula de Balines en Plata 925",
     "categoria": "cadenas",
     "subcategoria": ["unisex", "masculina"],
@@ -161,6 +171,7 @@
   },
   {
     "id": 11,
+    "referencia": "AN-011",
     "nombre": "Anillo Esmeralda Elegante – Plata 925",
     "categoria": "anillos",
     "subcategoria": ["mujeres"],
@@ -177,6 +188,7 @@
   },
   {
     "id": 12,
+    "referencia": "AR-012",
     "nombre": "Arete con circón morado",
     "categoria": "aretes",
     "subcategoria": ["broche_mariposa", "topos"],
@@ -193,6 +205,7 @@
   },
   {
     "id": 13,
+    "referencia": "DJ-013",
     "nombre": "Dije Crucifijo Pequeño Plata 925",
     "categoria": "dijes",
     "subcategoria": ["crucifijo"],
@@ -209,6 +222,7 @@
   },
   {
     "id": 14,
+    "referencia": "AR-014",
     "nombre": "Par de Aretes Topo Redondos con Circón Brillante",
     "categoria": "aretes",
     "subcategoria": ["broche_mariposa", "topos"],
@@ -225,6 +239,7 @@
   },
   {
     "id": 15,
+    "referencia": "AN-015",
     "nombre": "Anillo Corazón Brillante Rosado",
     "categoria": "anillos",
     "subcategoria": ["mujeres"],
@@ -241,6 +256,7 @@
   },
   {
     "id": 16,
+    "referencia": "AR-016",
     "nombre": "Aretes Topo Clásicos con Circón",
     "categoria": "aretes",
     "subcategoria": ["broche_mariposa", "topos"],
@@ -257,6 +273,7 @@
   },
   {
     "id": 17,
+    "referencia": "AN-017",
     "nombre": "Anillo Masculino - Rolex",
     "categoria": "anillos",
     "subcategoria": ["hombres"],
@@ -273,6 +290,7 @@
   },
   {
     "id": 18,
+    "referencia": "CD-018",
     "nombre": "Cadena Plana Facetada con Dije Letra Personalizada – Plata 925",
     "categoria": "cadenas",
     "subcategoria": ["femenina", "unisex"],
@@ -289,6 +307,7 @@
   },
   {
     "id": 19,
+    "referencia": "CD-019",
     "nombre": "Cadena Tejido 3x1 Delgada – Plata 925",
     "categoria": "cadenas",
     "subcategoria": ["unisex", "masculina"],
@@ -305,6 +324,7 @@
   },
   {
     "id": 20,
+    "referencia": "TB-020",
     "nombre": "Tobillera en Plata 925 con Dijes Árbol de la Vida y Plumas",
     "categoria": "tobilleras",
     "subcategoria": ["femeninas"],
