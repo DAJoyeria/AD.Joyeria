@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "referencia": "AR-001",
     "nombre": "Aretes Cuadrados Morados en Plata 925",
     "categoria": "aretes",
     "subcategoria": ["broche_mariposa", "topos"],
@@ -10,6 +11,7 @@
   },
   {
     "id": 2,
+    "referencia": "AR-002",
     "nombre": "Aretes Redondos Circon Blanco Medianos en Plata 925",
     "categoria": "aretes",
     "subcategoria": ["broche_mariposa", "topos"],
@@ -19,6 +21,7 @@
   },
   {
     "id": 3,
+    "referencia": "AR-003",
     "nombre": "Aretes Mariposa Rosados en Plata 925",
     "categoria": "aretes",
     "subcategoria": ["broche_rosca", "topos"],
@@ -28,6 +31,7 @@
   },
   {
     "id": 4,
+    "referencia": "AR-004",
     "nombre": "Aretes Cuadrados Circon Blanco Medianos en Plata 925",
     "categoria": "aretes",
     "subcategoria": ["broche_mariposa", "topos"],
@@ -37,6 +41,7 @@
   },
   {
     "id": 5,
+    "referencia": "AR-005",
     "nombre": "Aretes Redondos Circon Blanco Pequeños en Plata 925",
     "categoria": "aretes",
     "subcategoria": ["broche_mariposa", "topos"],
@@ -46,6 +51,7 @@
   },
   {
     "id": 6,
+    "referencia": "AR-006",
     "nombre": "Aretes Redondos Piedra Rosa en Plata 925",
     "categoria": "aretes",
     "subcategoria": ["broche_rosca", "topos"],
@@ -55,6 +61,7 @@
   },
   {
     "id": 7,
+    "referencia": "AN-007",
     "nombre": "Anillo para Hombre Corona Dorada y Piedras Verdes en Plata 925",
     "categoria": "anillos",
     "subcategoria": ["hombres"],
@@ -64,6 +71,7 @@
   },
   {
     "id": 8,
+    "referencia": "AN-008",
     "nombre": "Anillo Corazón Rosado con Halo en Plata 925",
     "categoria": "anillos",
     "subcategoria": ["mujeres"],
@@ -73,6 +81,7 @@
   },
   {
     "id": 9,
+    "referencia": "AN-009",
     "nombre": "Anillo Corazón Tornasol con Halo en Plata 925",
     "categoria": "anillos",
     "subcategoria": ["mujeres"],
@@ -82,6 +91,7 @@
   },
   {
     "id": 10,
+    "referencia": "AN-010",
     "nombre": "Anillo Delicado con Piedra Rosada en Plata 925",
     "categoria": "anillos",
     "subcategoria": ["mujeres"],
@@ -91,6 +101,7 @@
   },
   {
     "id": 11,
+    "referencia": "CD-011",
     "nombre": "Cadena Camándula Mediana con Cruz en Plata 925",
     "categoria": "cadenas",
     "subcategoria": ["femenina", "unisex"],
@@ -100,6 +111,7 @@
   },
   {
     "id": 12,
+    "referencia": "CD-012",
     "nombre": "Cadena Plana Facetada con Dije Letra personalizada en Plata 925",
     "categoria": "cadenas",
     "subcategoria": ["femenina", "unisex"],
@@ -109,6 +121,7 @@
   },
   {
     "id": 13,
+    "referencia": "CD-013",
     "nombre": "Cadena Tejido 3x1 Delgada en Plata 925",
     "categoria": "cadenas",
     "subcategoria": ["unisex", "bebe_grandes"],
@@ -118,6 +131,7 @@
   },
   {
     "id": 14,
+    "referencia": "CD-014",
     "nombre": "Cadena Tejido Cubano Delgada en Plata 925",
     "categoria": "cadenas",
     "subcategoria": ["masculina", "unisex"],
@@ -127,6 +141,7 @@
   },
   {
     "id": 15,
+    "referencia": "AR-015",
     "nombre": "Aretes Circón Blanco XL en Plata 925",
     "categoria": "aretes",
     "subcategoria": ["topos", "broche_mariposa"],
@@ -136,6 +151,7 @@
   },
   {
     "id": 16,
+    "referencia": "DJ-016",
     "nombre": "Dije Crucifijo Plata 925 y Baño de Oro",
     "categoria": "dijes",
     "subcategoria": ["crucifijo"],
@@ -145,6 +161,7 @@
   },
   {
     "id": 17,
+    "referencia": "DJ-017",
     "nombre": "Dije Crucifijo Pequeño en Plata 925",
     "categoria": "dijes",
     "subcategoria": ["crucifijo"],
@@ -154,6 +171,7 @@
   },
   {
     "id": 18,
+    "referencia": "AN-018",
     "nombre": "Anillo Esmeralda Elegante en Plata 925",
     "categoria": "anillos",
     "subcategoria": ["mujeres"],
@@ -163,6 +181,7 @@
   },
   {
     "id": 19,
+    "referencia": "AN-019",
     "nombre": "Anillo Masculino Rolex Circones Blancos en Plata 925",
     "categoria": "anillos",
     "subcategoria": ["hombres"],
@@ -172,6 +191,7 @@
   },
   {
     "id": 20,
+    "referencia": "TB-020",
     "nombre": "Tobillera en Plata 925 con Dijes Árbol de la Vida y Plumas",
     "categoria": "tobilleras",
     "subcategoria": ["femeninas"],
