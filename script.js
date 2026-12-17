@@ -1,6 +1,50 @@
 document.addEventListener('DOMContentLoaded', () => {
     const PHONE_NUMBER = "573052116530";
-    const DEFAULT_WARRANTY = "Garantía de por vida sobre la autenticidad de la plata ley y 30 días por defectos de fabricación en broches, engastes o soldaduras.";
+    const DEFAULT_WARRANTY = "Garantía de por vida sobre la autenticidad de la plata ley y 30 días por defectos de fabricación, ensamble o cambio de tono natural (no cubre roturas por jalones o mal cuidado).";
+    const ITEMS_PER_PAGE = 8;
+    const CART_STORAGE_KEY = "mooncruz_cart_v1";
+
+   
+    function isEditableTarget(target) {
+        if (!target || !(target instanceof Element)) return false;
+        return Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
+    }
+
+    document.addEventListener('contextmenu', (e) => {
+        if (isEditableTarget(e.target)) return;
+        e.preventDefault();
+    });
+
+    document.addEventListener('copy', (e) => {
+        if (isEditableTarget(e.target)) return;
+        e.preventDefault();
+    });
+
+    document.addEventListener('cut', (e) => {
+        if (isEditableTarget(e.target)) return;
+        e.preventDefault();
+    });
+
+    document.addEventListener('dragstart', (e) => {
+        if (e.target instanceof Element && e.target.matches('img, a, .product-card')) {
+            e.preventDefault();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (isEditableTarget(e.target)) return;
+        const key = (e.key || '').toLowerCase();
+        const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+        if (
+            key === 'f12' ||
+            key === 'printscreen' ||
+            (ctrlOrMeta && e.shiftKey && ['i', 'j', 'c', 'k', 's'].includes(key)) ||
+            (ctrlOrMeta && ['u', 's', 'a', 'c', 'x', 'p'].includes(key))
+        ) {
+            e.preventDefault();
+        }
+    });
 
     const CATEGORY_SUBFILTERS = {
         anillos: [
@@ -10,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'tejidos', label: 'Tejidos' },
             { id: 'argollas', label: 'Argollas' }
         ],
-        manillas: [
+        pulseras: [
             { id: 'todos', label: 'Todas' },
             { id: 'tejidas', label: 'Tejidas' },
             { id: 'hombre', label: 'Para hombre' },
@@ -21,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
             { id: 'masculina', label: 'Masculinas' },
             { id: 'femenina', label: 'Femeninas' },
             { id: 'unisex', label: 'Unisex' },
-            { id: 'bebe_grandes', label: 'Bebé o grandes' }
+            { id: 'bebe_grandes', label: 'Bebé' }
         ],
         dijes: [
             { id: 'todos', label: 'Todos' },
@@ -52,6 +96,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const paddedId = String(product.id ?? '').padStart(3, '0');
         return `MC-${paddedId}`;
+    }
+
+    function normalizeCategory(cat) {
+        if (!cat) return '';
+        const c = String(cat).toLowerCase().trim();
+        return (c === 'manilla' || c === 'manillas') ? 'pulseras' : c;
     }
 
     function getPromoData(product) {
@@ -110,8 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (subfilter === 'tejidos') return /\b(tejido|tejidos|trenzado|eslab[oó]n|cubano)\b/.test(text);
         }
 
-        if (category === 'manillas') {
-            if (subfilter === 'tejidas') return /\b(tejida|tejidas|tejido|escalera|cubano|veneciano|3x1)\b/.test(text);
+        if (category === 'pulseras') {
+            if (subfilter === 'tejidas') return /\b(tejida|tejidas|tejido|pulsera|pulseras|manilla|manillas|escalera|cubano|veneciano|3x1)\b/.test(text);
             if (subfilter === 'hombre') return /\b(hombre|hombres|masculino|caballero)\b/.test(text);
             if (subfilter === 'mujer') return /\b(mujer|mujeres|femenino|femenina|delicada|balines)\b/.test(text);
         }
@@ -148,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function buildReserveUrl(product, finalPrice) {
         const ref = getProductRef(product);
-        const msg = `Hola *Mooncruz*, vi que la pieza *${product.nombre}* (Ref: *${ref}*, $${finalPrice.toLocaleString('es-CO')}) aparece agotada en el catálogo y me gustaría *apartarla* cuando vuelva a estar disponible.`;
+        const msg = `Hola *Mooncruz*, vi que la pieza *${product.nombre}* [Ref: *${ref}*] ($${finalPrice.toLocaleString('es-CO')}) aparece agotada en el catálogo y me gustaría *apartarla* cuando vuelva a estar disponible.`;
         return `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
@@ -177,8 +227,13 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentCategory = 'todos';
     let currentSubfilter = 'todos';
     let currentSearch = '';
+    let currentSort = 'default';
+    let visibleLimit = ITEMS_PER_PAGE;
 
     const productGrid = document.getElementById('product-grid');
+    const paginationControls = document.getElementById('pagination-controls');
+    const resultsCounter = document.getElementById('results-counter');
+    const sortSelect = document.getElementById('sort-select');
     const filterButtons = document.querySelectorAll('.filter-btn');
     const subfiltersBar = document.getElementById('subfilters-bar');
     const searchInput = document.getElementById('search-input');
@@ -196,6 +251,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const detailClose = document.getElementById('detail-close');
     const detailModalBody = document.getElementById('detail-modal-body');
     const toastContainer = document.getElementById('toast-container');
+
+    function loadCartFromStorage() {
+        try {
+            const raw = localStorage.getItem(CART_STORAGE_KEY);
+            if (!raw) return [];
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+            return [];
+        }
+    }
+
+    function saveCartToStorage() {
+        try {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        } catch (err) {
+           
+        }
+    }
 
     const observer = new IntersectionObserver(
         (entries) => {
@@ -240,6 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
         subfiltersBar.querySelectorAll('.subfilter-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
                 currentSubfilter = btn.dataset.subfilter;
+                visibleLimit = ITEMS_PER_PAGE;
                 renderSubfilters();
                 applyFilters();
             });
@@ -259,16 +334,31 @@ document.addEventListener('DOMContentLoaded', () => {
         applyFilters();
     }
 
+    function sortProducts(list) {
+        const copy = [...list];
+        if (currentSort === 'price-asc') {
+            return copy.sort((a, b) => getPromoData(a).finalPrice - getPromoData(b).finalPrice);
+        }
+        if (currentSort === 'price-desc') {
+            return copy.sort((a, b) => getPromoData(b).finalPrice - getPromoData(a).finalPrice);
+        }
+        if (currentSort === 'promo') {
+            return copy.sort((a, b) => Number(getPromoData(b).isPromo) - Number(getPromoData(a).isPromo));
+        }
+        return copy;
+    }
+
     function applyFilters() {
         const term = currentSearch.trim().toLowerCase();
 
         const filtered = products.filter((p) => {
             const promo = getPromoData(p);
             const ref = getProductRef(p).toLowerCase();
+            const normCat = normalizeCategory(p.categoria);
             const matchesCategory =
                 currentCategory === 'todos' ||
                 (currentCategory === 'promociones' && promo.isPromo) ||
-                p.categoria === currentCategory;
+                normCat === currentCategory;
 
             const matchesSub =
                 currentCategory === 'todos' ||
@@ -280,6 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 p.nombre.toLowerCase().includes(term) ||
                 ref.includes(term) ||
                 (p.categoria && p.categoria.toLowerCase().includes(term)) ||
+                (normCat === 'pulseras' && ('pulsera pulseras manilla manillas'.includes(term))) ||
                 (p.descripcion && p.descripcion.toLowerCase().includes(term)) ||
                 (p.detalles_material && p.detalles_material.toLowerCase().includes(term)) ||
                 (promo.isPromo && ('promocion oferta descuento promo'.includes(term) || promo.badge.toLowerCase().includes(term)));
@@ -287,7 +378,81 @@ document.addEventListener('DOMContentLoaded', () => {
             return matchesCategory && matchesSub && matchesSearch;
         });
 
-        renderProducts(filtered);
+        const ordered = sortProducts(filtered);
+        const visibleItems = ordered.slice(0, visibleLimit);
+
+        if (resultsCounter) {
+            resultsCounter.textContent = ordered.length === 0
+                ? '0 piezas encontradas'
+                : `Mostrando ${visibleItems.length} de ${ordered.length} ${ordered.length === 1 ? 'pieza' : 'piezas'}`;
+        }
+
+        renderProducts(visibleItems);
+        renderPaginationControls(visibleItems.length, ordered.length);
+    }
+
+    function renderPaginationControls(shownCount, totalCount) {
+        if (!paginationControls) return;
+
+        if (totalCount <= ITEMS_PER_PAGE) {
+            paginationControls.style.display = 'none';
+            paginationControls.innerHTML = '';
+            return;
+        }
+
+        paginationControls.style.display = 'flex';
+        const remaining = totalCount - shownCount;
+
+        if (remaining > 0) {
+            const nextStep = Math.min(ITEMS_PER_PAGE, remaining);
+            paginationControls.innerHTML = `
+                <div class="pagination-buttons">
+                    <button type="button" class="btn btn-silver" id="show-more-btn">
+                        Ver ${nextStep} ${nextStep === 1 ? 'pieza más' : 'piezas más'}
+                    </button>
+                    <button type="button" class="btn btn-outline-silver" id="show-all-btn">
+                        Ver todas (${totalCount})
+                    </button>
+                </div>
+            `;
+
+            const showMoreBtn = document.getElementById('show-more-btn');
+            const showAllBtn = document.getElementById('show-all-btn');
+
+            if (showMoreBtn) {
+                showMoreBtn.addEventListener('click', () => {
+                    const firstNewIndex = visibleLimit;
+                    visibleLimit += ITEMS_PER_PAGE;
+                    applyFilters();
+                    const cards = productGrid ? productGrid.querySelectorAll('.product-card') : [];
+                    if (cards[firstNewIndex]) {
+                        cards[firstNewIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                });
+            }
+
+            if (showAllBtn) {
+                showAllBtn.addEventListener('click', () => {
+                    visibleLimit = totalCount;
+                    applyFilters();
+                });
+            }
+        } else {
+            paginationControls.innerHTML = `
+                <button type="button" class="btn btn-outline-silver" id="show-less-btn">
+                    Mostrar menos (${ITEMS_PER_PAGE})
+                </button>
+            `;
+            const showLessBtn = document.getElementById('show-less-btn');
+            if (showLessBtn) {
+                showLessBtn.addEventListener('click', () => {
+                    visibleLimit = ITEMS_PER_PAGE;
+                    applyFilters();
+                    const catalogEl = document.getElementById('catalogo');
+                    if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            }
+        }
     }
 
     function renderProducts(items) {
@@ -354,9 +519,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    if (sortSelect) {
+        sortSelect.addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            visibleLimit = ITEMS_PER_PAGE;
+            applyFilters();
+        });
+    }
+
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
             currentSearch = e.target.value;
+            visibleLimit = ITEMS_PER_PAGE;
             if (clearSearchBtn) {
                 clearSearchBtn.style.display = currentSearch.length > 0 ? 'inline-block' : 'none';
             }
@@ -368,6 +542,7 @@ document.addEventListener('DOMContentLoaded', () => {
         clearSearchBtn.addEventListener('click', () => {
             searchInput.value = '';
             currentSearch = '';
+            visibleLimit = ITEMS_PER_PAGE;
             clearSearchBtn.style.display = 'none';
             applyFilters();
             searchInput.focus();
@@ -446,6 +621,7 @@ document.addEventListener('DOMContentLoaded', () => {
             button.classList.add('active');
             currentCategory = button.dataset.category;
             currentSubfilter = 'todos';
+            visibleLimit = ITEMS_PER_PAGE;
             renderSubfilters();
             applyFilters();
         });
@@ -468,12 +644,13 @@ document.addEventListener('DOMContentLoaded', () => {
             cart.push({ ...product, referencia: ref, precio: unitPrice, cantidad: 1 });
         }
 
+        saveCartToStorage();
         updateCartUI();
         if (cartCount) {
             cartCount.classList.add('bump');
             setTimeout(() => cartCount.classList.remove('bump'), 250);
         }
-        showToast(`Añadido (${ref}): ${product.nombre}`);
+        showToast(`Añadido [${ref}]: ${product.nombre}`);
     };
 
     window.changeQuantity = function (id, delta) {
@@ -484,11 +661,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (item.cantidad <= 0) {
             cart = cart.filter((i) => i.id !== id);
         }
+        saveCartToStorage();
         updateCartUI();
     };
 
     window.removeFromCart = function (id) {
         cart = cart.filter((item) => item.id !== id);
+        saveCartToStorage();
         updateCartUI();
     };
 
@@ -592,6 +771,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    cart = loadCartFromStorage();
     updateCartUI();
     loadProducts();
 });
