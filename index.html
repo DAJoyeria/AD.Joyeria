@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mooncruz | Joyería en Plata Ley 925</title>
-    <link rel="icon" type="logo.png/WhatsApp Image 2026-12-10 at 7.16.01 PM.jpeg" href="favicon.png">
+    <meta name="description" content="En Mooncruz creamos y seleccionamos joyería en plata 925 desde Cali, con domicilios en la ciudad. Atención 100% virtual, compra segura y pago contra entrega.">
+    <link rel="icon" type="image/jpeg" href="logo.png/WhatsApp Image 2026-12-10 at 7.16.01 PM.jpeg">
+    <link rel="apple-touch-icon" href="logo.png/WhatsApp Image 2026-12-10 at 7.16.01 PM.jpeg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mooncruz | Joyería en Plata Ley 925">
+    <meta property="og:description" content="En Mooncruz creamos y seleccionamos joyería en plata 925 desde Cali, con domicilios en la ciudad. Atención 100% virtual, compra segura y pago contra entrega.">
+    <meta property="og:image" content="logo.png/WhatsApp Image 2026-12-10 at 7.16.01 PM.jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -38,7 +44,7 @@
     <section id="inicio" class="hero">
         <div class="hero-content fade-in-element visible">
             <span class="hero-eyebrow">Mooncruz &bull; Plata Ley 925</span>
-            <h1>Elegancia en Plata Ley</h1>
+            <h1>Elegancia Nocturna en Plata Ley</h1>
             <p>Piezas seleccionadas con acabados de precisión y brillo duradero, pensadas para acompañar tu estilo cada día.</p>
             <a href="#catalogo" class="btn btn-silver">Explorar Colección</a>
         </div>
@@ -55,7 +61,7 @@
             <button type="button" class="filter-btn active" data-category="todos">Todos</button>
             <button type="button" class="filter-btn" data-category="promociones">Promociones</button>
             <button type="button" class="filter-btn" data-category="cadenas">Cadenas</button>
-            <button type="button" class="filter-btn" data-category="manillas">Manillas</button>
+            <button type="button" class="filter-btn" data-category="pulseras">Pulseras</button>
             <button type="button" class="filter-btn" data-category="aretes">Aretes</button>
             <button type="button" class="filter-btn" data-category="anillos">Anillos</button>
             <button type="button" class="filter-btn" data-category="dijes">Dijes</button>
@@ -70,25 +76,39 @@
                 <input
                     type="text"
                     id="search-input"
-                    placeholder="Buscar por nombre, categoría, estilo o material..."
+                    placeholder="Buscar por nombre, referencia, categoría, estilo o material..."
                     aria-label="Buscar productos"
                 >
                 <button type="button" id="clear-search-btn" class="clear-search-btn" title="Limpiar búsqueda" style="display: none;">
                     &times;
                 </button>
             </div>
+            <div class="catalog-toolbar">
+                <span class="results-counter" id="results-counter">Cargando piezas...</span>
+                <div class="sort-wrapper">
+                    <label for="sort-select" class="sort-label">Ordenar:</label>
+                    <select id="sort-select" class="sort-select" aria-label="Ordenar productos">
+                        <option value="default">Relevancia</option>
+                        <option value="price-asc">Precio: menor a mayor</option>
+                        <option value="price-desc">Precio: mayor a menor</option>
+                        <option value="promo">Promociones primero</option>
+                    </select>
+                </div>
+            </div>
         </div>
 
         <div class="product-grid" id="product-grid">
             <div class="loading-spinner"><i class="fa-solid fa-spinner fa-spin"></i> Preparando nuestra selección en Plata Ley 925...</div>
         </div>
+
+        <div class="pagination-controls" id="pagination-controls" style="display: none;"></div>
     </section>
 
     <section id="relojes" class="special-section">
         <div class="coming-soon-card fade-in-element">
             <div class="badge-silver">Edición Próxima</div>
-            <h2>Mooncruz</h2>
-            <p>​En Mooncruz creamos y seleccionamos joyería en plata 925 desde Cali, con domicilios en la ciudad. Atención 100% virtual, compra segura y pago contra entrega para que compres con total confianza..</p>
+            <h2>Relojes Mooncruz</h2>
+            <p>Estamos ultimando los detalles de nuestra próxima colección de relojería, diseñada bajo los mismos estándares de estética y precisión de Mooncruz.</p>
         </div>
     </section>
 
