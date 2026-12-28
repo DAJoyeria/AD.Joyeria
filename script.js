@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ITEMS_PER_PAGE = 8;
     const CART_STORAGE_KEY = "mooncruz_cart_v1";
 
-   
+ 
     function isEditableTarget(target) {
         if (!target || !(target instanceof Element)) return false;
         return Boolean(target.closest('input, textarea, select, [contenteditable="true"]'));
@@ -46,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+  
     const CATEGORY_SUBFILTERS = {
         anillos: [
             { id: 'todos', label: 'Todos' },
@@ -104,14 +105,62 @@ document.addEventListener('DOMContentLoaded', () => {
         return (c === 'manilla' || c === 'manillas') ? 'pulseras' : c;
     }
 
-    function getPromoData(product) {
-        const basePrice = Number(product.precio) || 0;
+    function getProductSizes(product) {
+        if (Array.isArray(product.tallas) && product.tallas.length > 0) {
+            return product.tallas;
+        }
+        const cat = normalizeCategory(product.categoria);
+        if (cat === 'cadenas') return ['50 cm', '60 cm', '70 cm'];
+        if (cat === 'anillos') {
+            const subs = Array.isArray(product.subcategoria) ? product.subcategoria : [];
+            const isMujer = subs.includes('mujeres') || subs.includes('mujer') || product.tipo_talla === 'anillo_mujer';
+            return isMujer
+                ? ['6', '6.5', '7', '7.5', '8', '8.5', '9']
+                : ['6', '6.5', '7', '7.5', '8', '8.5', '9', '9.5', '10', '10.5', '11'];
+        }
+        return [];
+    }
+
+    function getProductVariants(product) {
+        if (Array.isArray(product.variantes) && product.variantes.length > 0) {
+            return product.variantes;
+        }
+        return [];
+    }
+
+    const selectedOptions = {};
+
+    function ensureSelectedOption(product) {
+        if (selectedOptions[product.id]) return selectedOptions[product.id];
+        const variants = getProductVariants(product);
+        const sizes = getProductSizes(product);
+        const firstVariant = variants[0];
+        selectedOptions[product.id] = {
+            color: firstVariant?.nombre || '',
+            imagen: firstVariant?.imagen || product.imagen,
+            precio: firstVariant?.precio ?? null,
+            referencia: firstVariant?.referencia || getProductRef(product),
+            talla: sizes[0] || ''
+        };
+        return selectedOptions[product.id];
+    }
+
+    function buildVariantKey(id, color, talla) {
+        const c = (color || 'base').toString().trim().toLowerCase().replace(/\s+/g, '-');
+        const t = (talla || 'unica').toString().trim().toLowerCase().replace(/\s+/g, '-');
+        return `${id}__${c}__${t}`;
+    }
+
+    function getPromoData(product, overridePrice = null) {
+        const basePrice = overridePrice !== null && overridePrice !== undefined
+            ? Number(overridePrice) || 0
+            : Number(product.precio) || 0;
         const discountPct = Number(product.descuento_porcentaje) || 0;
         const rawOldPrice = Number(product.precio_antes) || 0;
         const hasFlag = Boolean(product.en_promocion || product.promocion || product.oferta);
 
         if (discountPct > 0 && discountPct < 100) {
-            const finalPrice = rawOldPrice > 0
+            const finalPrice = rawOldPrice > 0 && overridePrice === null
                 ? basePrice
                 : Math.round(basePrice * (1 - discountPct / 100));
             const oldPrice = rawOldPrice > finalPrice ? rawOldPrice : basePrice;
@@ -196,12 +245,153 @@ document.addEventListener('DOMContentLoaded', () => {
         return false;
     }
 
-    function buildReserveUrl(product, finalPrice) {
-        const ref = getProductRef(product);
-        const msg = `Hola *Mooncruz*, vi que la pieza *${product.nombre}* [Ref: *${ref}*] ($${finalPrice.toLocaleString('es-CO')}) aparece agotada en el catálogo y me gustaría *apartarla* cuando vuelva a estar disponible.`;
+    function buildReserveUrl(product, finalPrice, opt = {}) {
+        const ref = opt.referencia || getProductRef(product);
+        const extra = [];
+        if (opt.color) extra.push(`Color: *${opt.color}*`);
+        if (opt.talla) extra.push(`Talla: *${opt.talla}*`);
+        const extraText = extra.length ? ` (${extra.join(', ')})` : '';
+        const msg = `Hola *Mooncruz*, vi que la pieza *${product.nombre}* [Ref: *${ref}*]${extraText} ($${finalPrice.toLocaleString('es-CO')}) aparece agotada en el catálogo y me gustaría *apartarla* cuando vuelva a estar disponible.`;
         return `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
+    function renderVariantSelectorsHTML(product, isModal = false) {
+        const variants = getProductVariants(product);
+        const sizes = getProductSizes(product);
+        const opt = ensureSelectedOption(product);
+
+        const showColors = variants.length > 1;
+        const showSizes = sizes.length > 0 && !(sizes.length === 1 && sizes[0] === 'Ajustable' && !isModal);
+
+        if (!showColors && !showSizes) return '';
+
+        const colorsHtml = showColors
+            ? `
+                <div class="variant-block">
+                    <div class="variant-label">
+                        <span>Color</span>
+                        <strong class="js-color-label">${opt.color}</strong>
+                    </div>
+                    <div class="color-swatches">
+                        ${variants.map((v) => `
+                            <button
+                                type="button"
+                                class="color-chip ${v.nombre === opt.color ? 'active' : ''}"
+                                data-product-id="${product.id}"
+                                data-color="${v.nombre}"
+                                data-image="${v.imagen || product.imagen}"
+                            >
+                                <span class="swatch-dot" style="background:${v.color_hex || '#cbd5e1'};"></span>
+                                <span>${v.nombre}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `
+            : '';
+
+        const sizesHtml = showSizes
+            ? `
+                <div class="variant-block">
+                    <div class="variant-label">
+                        <span>${normalizeCategory(product.categoria) === 'cadenas' ? 'Largo' : 'Talla'}</span>
+                        <strong class="js-size-label">${opt.talla}</strong>
+                    </div>
+                    <div class="size-pills">
+                        ${sizes.map((size) => `
+                            <button
+                                type="button"
+                                class="size-pill ${size === opt.talla ? 'active' : ''}"
+                                data-product-id="${product.id}"
+                                data-size="${size}"
+                            >${size}</button>
+                        `).join('')}
+                    </div>
+                </div>
+            `
+            : '';
+
+        return isModal
+            ? `<div class="modal-variant-section">${colorsHtml}${sizesHtml}</div>`
+            : `${colorsHtml}${sizesHtml}`;
+    }
+
+    function bindVariantListeners(rootEl) {
+        if (!rootEl) return;
+
+        rootEl.querySelectorAll('.color-chip').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                const target = e.currentTarget;
+                const productId = parseInt(target.dataset.productId, 10);
+                const color = target.dataset.color;
+                const image = target.dataset.image;
+
+                const product = products.find((p) => p.id === productId);
+                if (!product) return;
+
+                const variant = getProductVariants(product).find((v) => v.nombre === color) || {};
+                const current = ensureSelectedOption(product);
+                const nextPrice = variant.precio ?? null;
+                const nextRef = variant.referencia || getProductRef(product);
+
+                selectedOptions[productId] = {
+                    ...current,
+                    color,
+                    imagen: image,
+                    precio: nextPrice,
+                    referencia: nextRef
+                };
+
+                const container = target.closest('.product-card, .modal-product-info');
+                if (!container) return;
+
+                const img = container.querySelector('.js-variant-img');
+                if (img && image) img.src = image;
+
+                const label = container.querySelector('.js-color-label');
+                if (label) label.textContent = color;
+
+                const refSpan = container.querySelector('.product-ref span');
+                if (refSpan) refSpan.textContent = nextRef;
+
+                const promo = getPromoData(product, nextPrice);
+                const priceEl = container.querySelector('.product-price, .modal-product-price');
+                if (priceEl) {
+                    priceEl.textContent = `$${promo.finalPrice.toLocaleString('es-CO')}`;
+                }
+
+                container.querySelectorAll('.color-chip').forEach((chip) => {
+                    chip.classList.toggle('active', chip.dataset.color === color);
+                });
+            });
+        });
+
+        rootEl.querySelectorAll('.size-pill').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+                const target = e.currentTarget;
+                const productId = parseInt(target.dataset.productId, 10);
+                const size = target.dataset.size;
+
+                const product = products.find((p) => p.id === productId);
+                if (!product) return;
+
+                const current = ensureSelectedOption(product);
+                selectedOptions[productId] = { ...current, talla: size };
+
+                const container = target.closest('.product-card, .modal-product-info');
+                if (!container) return;
+
+                const label = container.querySelector('.js-size-label');
+                if (label) label.textContent = size;
+
+                container.querySelectorAll('.size-pill').forEach((pill) => {
+                    pill.classList.toggle('active', pill.dataset.size === size);
+                });
+            });
+        });
+    }
+
+   
     const fallbackProducts = [
         {
             id: 1,
@@ -266,9 +456,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function saveCartToStorage() {
         try {
             localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-        } catch (err) {
-           
-        }
+        } catch (err) {}
     }
 
     const observer = new IntersectionObserver(
@@ -330,6 +518,8 @@ document.addEventListener('DOMContentLoaded', () => {
             console.warn('Usando catálogo de respaldo local.', error);
             products = fallbackProducts;
         }
+        cart = loadCartFromStorage();
+        updateCartUI();
         renderSubfilters();
         applyFilters();
     }
@@ -474,22 +664,23 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         items.forEach((product, index) => {
-            const promo = getPromoData(product);
-            const ref = getProductRef(product);
+            const opt = ensureSelectedOption(product);
+            const promo = getPromoData(product, opt.precio);
+            const ref = opt.referencia || getProductRef(product);
             const isSoldOut = product.disponible === false;
             const card = document.createElement('article');
             card.className = `product-card fade-in-element${isSoldOut ? ' is-sold-out' : ''}`;
             card.style.transitionDelay = `${Math.min(index * 45, 320)}ms`;
 
             const actionBtn = isSoldOut
-                ? `<a href="${buildReserveUrl(product, promo.finalPrice)}" target="_blank" rel="noopener noreferrer" class="btn btn-reserve">Apartar</a>`
+                ? `<a href="${buildReserveUrl(product, promo.finalPrice, opt)}" target="_blank" rel="noopener noreferrer" class="btn btn-reserve">Apartar</a>`
                 : `<button type="button" class="btn btn-silver add-to-cart-btn" data-id="${product.id}">Agregar</button>`;
 
             card.innerHTML = `
                 <div class="product-img-wrapper">
                     ${promo.isPromo && !isSoldOut ? `<span class="promo-badge">${promo.badge}</span>` : ''}
                     ${isSoldOut ? `<span class="sold-out-badge">Agotado</span>` : ''}
-                    <img src="${product.imagen}" alt="${product.nombre}" class="product-img" loading="lazy">
+                    <img src="${opt.imagen || product.imagen}" alt="${product.nombre}" class="product-img js-variant-img" loading="lazy">
                 </div>
                 <div class="product-info">
                     <span class="product-category-tag">${product.categoria || 'Plata 925'}</span>
@@ -499,6 +690,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="product-price ${promo.isPromo && !isSoldOut ? 'is-promo' : ''}">$${promo.finalPrice.toLocaleString('es-CO')}</span>
                         ${promo.oldPrice > promo.finalPrice ? `<span class="product-old-price">$${promo.oldPrice.toLocaleString('es-CO')}</span>` : ''}
                     </div>
+                    ${renderVariantSelectorsHTML(product, false)}
                     <div class="product-actions">
                         <button type="button" class="btn btn-silver details-btn" data-id="${product.id}">Detalles</button>
                         ${actionBtn}
@@ -509,6 +701,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         observeElements();
+        bindVariantListeners(productGrid);
 
         document.querySelectorAll('.details-btn').forEach((btn) => {
             btn.addEventListener('click', (e) => openProductDetail(parseInt(e.currentTarget.dataset.id, 10)));
@@ -553,8 +746,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const product = products.find((p) => p.id === id);
         if (!product || !detailModalBody || !detailModal) return;
 
-        const promo = getPromoData(product);
-        const ref = getProductRef(product);
+        const opt = ensureSelectedOption(product);
+        const promo = getPromoData(product, opt.precio);
+        const ref = opt.referencia || getProductRef(product);
         const isSoldOut = product.disponible === false;
         const warrantyText =
             product.garantia_producto && product.garantia_producto.trim() !== ''
@@ -562,7 +756,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 : DEFAULT_WARRANTY;
 
         const modalCta = isSoldOut
-            ? `<a href="${buildReserveUrl(product, promo.finalPrice)}" target="_blank" rel="noopener noreferrer" class="btn btn-reserve btn-block" style="margin-top: 1.1rem;">
+            ? `<a href="${buildReserveUrl(product, promo.finalPrice, opt)}" target="_blank" rel="noopener noreferrer" class="btn btn-reserve btn-block" style="margin-top: 1.1rem;">
                     <i class="fa-brands fa-whatsapp"></i> Apartar esta Pieza
                </a>`
             : `<button type="button" class="btn btn-silver btn-block modal-add-btn" data-id="${product.id}" style="margin-top: 1.1rem;">
@@ -574,15 +768,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div style="position: relative; margin-bottom: 1.1rem;">
                     ${promo.isPromo && !isSoldOut ? `<span class="promo-badge">${promo.badge}</span>` : ''}
                     ${isSoldOut ? `<span class="sold-out-badge">Agotado</span>` : ''}
-                    <img src="${product.imagen}" alt="${product.nombre}" style="width:100%; max-height:290px; object-fit:cover; border-radius:10px; display:block;${isSoldOut ? ' filter: grayscale(40%) brightness(0.75);' : ''}">
+                    <img src="${opt.imagen || product.imagen}" alt="${product.nombre}" class="modal-product-img js-variant-img" style="${isSoldOut ? 'filter: grayscale(40%) brightness(0.75);' : ''}">
                 </div>
                 <span class="product-category-tag">${product.categoria || 'Plata 925'}</span>
-                <h3 style="font-size:1.45rem;">${product.nombre}</h3>
+                <h3 id="detail-modal-title" style="font-size:1.45rem;">${product.nombre}</h3>
                 <div class="product-ref" style="margin-top: 0.25rem; margin-bottom: 0.4rem;">Referencia: <span>${ref}</span></div>
                 <div class="product-price-row" style="margin: 0.35rem 0 1rem;">
                     <span class="modal-product-price ${promo.isPromo && !isSoldOut ? 'is-promo' : ''}" style="margin: 0;">$${promo.finalPrice.toLocaleString('es-CO')}</span>
                     ${promo.oldPrice > promo.finalPrice ? `<span class="product-old-price" style="font-size: 0.98rem;">$${promo.oldPrice.toLocaleString('es-CO')}</span>` : ''}
                 </div>
+
+                ${renderVariantSelectorsHTML(product, true)}
 
                 <div class="modal-section-title"><i class="fa-solid fa-sparkles"></i> Descripción</div>
                 <p class="modal-desc">${product.descripcion || 'Pieza elaborada en Plata Ley 925.'}</p>
@@ -598,6 +794,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
 
         detailModal.classList.add('open');
+        bindVariantListeners(detailModalBody);
 
         const modalAddBtn = detailModalBody.querySelector('.modal-add-btn');
         if (modalAddBtn) {
@@ -627,21 +824,33 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+ 
     window.addToCart = function (id) {
         const product = products.find((p) => p.id === id);
         if (!product || product.disponible === false) return;
 
-        const promo = getPromoData(product);
+        const opt = ensureSelectedOption(product);
+        const promo = getPromoData(product, opt.precio);
         const unitPrice = promo.finalPrice;
-        const ref = getProductRef(product);
+        const ref = opt.referencia || getProductRef(product);
+        const cartKey = buildVariantKey(id, opt.color, opt.talla);
 
-        const existing = cart.find((item) => item.id === id);
+        const existing = cart.find((item) => (item.cartKey || buildVariantKey(item.id, item.color, item.talla)) === cartKey);
         if (existing) {
             existing.cantidad += 1;
             existing.precio = unitPrice;
             existing.referencia = ref;
         } else {
-            cart.push({ ...product, referencia: ref, precio: unitPrice, cantidad: 1 });
+            cart.push({
+                ...product,
+                cartKey,
+                referencia: ref,
+                precio: unitPrice,
+                color: opt.color || '',
+                talla: opt.talla || '',
+                imagen: opt.imagen || product.imagen,
+                cantidad: 1
+            });
         }
 
         saveCartToStorage();
@@ -650,23 +859,24 @@ document.addEventListener('DOMContentLoaded', () => {
             cartCount.classList.add('bump');
             setTimeout(() => cartCount.classList.remove('bump'), 250);
         }
-        showToast(`Añadido [${ref}]: ${product.nombre}`);
+        const extra = [opt.color, opt.talla].filter(Boolean).join(' • ');
+        showToast(`Añadido [${ref}]${extra ? ` (${extra})` : ''}: ${product.nombre}`);
     };
 
-    window.changeQuantity = function (id, delta) {
-        const item = cart.find((i) => i.id === id);
+    window.changeQuantity = function (cartKey, delta) {
+        const item = cart.find((i) => (i.cartKey || buildVariantKey(i.id, i.color, i.talla)) === cartKey);
         if (!item) return;
 
         item.cantidad += delta;
         if (item.cantidad <= 0) {
-            cart = cart.filter((i) => i.id !== id);
+            cart = cart.filter((i) => (i.cartKey || buildVariantKey(i.id, i.color, i.talla)) !== cartKey);
         }
         saveCartToStorage();
         updateCartUI();
     };
 
-    window.removeFromCart = function (id) {
-        cart = cart.filter((item) => item.id !== id);
+    window.removeFromCart = function (cartKey) {
+        cart = cart.filter((item) => (item.cartKey || buildVariantKey(item.id, item.color, item.talla)) !== cartKey);
         saveCartToStorage();
         updateCartUI();
     };
@@ -686,6 +896,10 @@ document.addEventListener('DOMContentLoaded', () => {
             total += item.precio * item.cantidad;
             totalCount += item.cantidad;
             const ref = getProductRef(item);
+            const key = item.cartKey || buildVariantKey(item.id, item.color, item.talla);
+            const variantMeta = [];
+            if (item.color) variantMeta.push(`Color: ${item.color}`);
+            if (item.talla) variantMeta.push(`Talla: ${item.talla}`);
 
             const itemElement = document.createElement('div');
             itemElement.className = 'cart-item';
@@ -693,16 +907,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div style="flex-grow: 1;">
                     <h4 style="font-size: 0.92rem; margin-bottom: 2px;">${item.nombre}</h4>
                     <div style="font-size: 0.72rem; color: var(--silver-base); margin-bottom: 2px;">Ref: ${ref}</div>
+                    ${variantMeta.length ? `<div style="font-size: 0.72rem; color: var(--silver-bright); margin-bottom: 2px;">${variantMeta.join(' | ')}</div>` : ''}
                     <small style="color: var(--text-muted);">$${item.precio.toLocaleString('es-CO')} c/u</small>
                     <div class="cart-item-controls">
-                        <button type="button" onclick="changeQuantity(${item.id}, -1)" aria-label="Disminuir cantidad">-</button>
+                        <button type="button" onclick="changeQuantity('${key}', -1)" aria-label="Disminuir cantidad">-</button>
                         <span style="font-size: 0.88rem; font-weight: 600; padding: 0 5px;">${item.cantidad}</span>
-                        <button type="button" onclick="changeQuantity(${item.id}, 1)" aria-label="Aumentar cantidad">+</button>
+                        <button type="button" onclick="changeQuantity('${key}', 1)" aria-label="Aumentar cantidad">+</button>
                     </div>
                 </div>
                 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.45rem;">
                     <span style="font-weight: 600; font-size: 0.9rem;">$${(item.precio * item.cantidad).toLocaleString('es-CO')}</span>
-                    <button type="button" onclick="removeFromCart(${item.id})" style="background: none; border: none; color: #e05a5a; font-size: 1rem; cursor: pointer;" title="Eliminar" aria-label="Eliminar producto">
+                    <button type="button" onclick="removeFromCart('${key}')" style="background: none; border: none; color: #e05a5a; font-size: 1rem; cursor: pointer;" title="Eliminar" aria-label="Eliminar producto">
                         <i class="fa-solid fa-trash-can"></i>
                     </button>
                 </div>
@@ -725,53 +940,48 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (cartToggle && cartModal) {
         cartToggle.addEventListener('click', () => cartModal.classList.add('open'));
+    }
+
+    if (cartClose && cartModal) {
+        cartClose.addEventListener('click', () => cartModal.classList.remove('open'));
         cartModal.addEventListener('click', (e) => {
             if (e.target === cartModal) cartModal.classList.remove('open');
         });
     }
 
-    if (cartClose && cartModal) {
-        cartClose.addEventListener('click', () => cartModal.classList.remove('open'));
-    }
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            if (cartModal) cartModal.classList.remove('open');
-            if (detailModal) detailModal.classList.remove('open');
-        }
-    });
-
     if (checkoutForm) {
         checkoutForm.addEventListener('submit', (e) => {
             e.preventDefault();
             if (cart.length === 0) {
-                showToast('Agrega al menos una pieza antes de enviar tu pedido.');
+                showToast('Tu selección está vacía.');
                 return;
             }
 
-            const name = document.getElementById('client-name').value.trim();
-            const email = document.getElementById('client-email').value.trim();
-
-            let message = `Hola *Mooncruz*, deseo realizar el siguiente pedido:\n\n`;
-            message += `*Cliente:* ${name}\n`;
-            message += `*Correo:* ${email}\n\n`;
-            message += `*Piezas seleccionadas:*\n`;
+            const name = (document.getElementById('client-name')?.value || '').trim();
+            const email = (document.getElementById('client-email')?.value || '').trim();
 
             let total = 0;
-            cart.forEach((item) => {
+            const lines = cart.map((item) => {
                 const sub = item.precio * item.cantidad;
                 total += sub;
                 const ref = getProductRef(item);
-                message += `• *${item.nombre}* [Ref: *${ref}*] (x${item.cantidad}) — $${sub.toLocaleString('es-CO')}\n`;
+                const opts = [];
+                if (item.color) opts.push(`Color: ${item.color}`);
+                if (item.talla) opts.push(`Talla: ${item.talla}`);
+                const optsText = opts.length ? ` | ${opts.join(' | ')}` : '';
+                return `• ${item.nombre} [Ref: ${ref}]${optsText} x${item.cantidad} = $${sub.toLocaleString('es-CO')}`;
             });
 
-            message += `\n*Total estimado:* $${total.toLocaleString('es-CO')}`;
+            const message =
+                `Hola *Mooncruz*, quiero solicitar el siguiente pedido (contra entrega en Cali):\n\n` +
+                `*Cliente:* ${name}\n` +
+                `*Correo:* ${email}\n\n` +
+                `*Piezas:*\n${lines.join('\n')}\n\n` +
+                `*Total estimado:* $${total.toLocaleString('es-CO')}`;
 
-            window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+            window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
         });
     }
 
-    cart = loadCartFromStorage();
-    updateCartUI();
     loadProducts();
 });
