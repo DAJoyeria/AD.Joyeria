@@ -12,6 +12,10 @@
     "etiqueta_promo": "",
     "imagen": "Aretes.png/Aretes_rosa_broche_rosca.jpeg",
     "disponible": true,
+    "tallas": [],
+    "variantes": [
+      { "nombre": "Rosado", "color_hex": "#f472b6", "imagen": "Aretes.png/Aretes_rosa_broche_rosca.jpeg" }
+    ],
     "descripcion": "Arete topo minimalista con circón rosado y seguro de rosca. Un diseño delicado y cómodo que aporta un toque sutil de luz y color, ideal para llevar puesto todos los días sin preocuparte por perderlo.",
     "detalles_material": "Plata Ley 925 hipoalergénica, libre de níquel y circon rosado.",
     "garantia_producto": ""
@@ -19,7 +23,7 @@
   {
     "id": 2,
     "referencia": "AH-01",
-    "nombre": "Anillo Masculino Rolex Circones Blancos – Plata 925",
+    "nombre": "Anillo Masculino Rolex Circones  – Plata 925",
     "categoria": "anillos",
     "subcategoria": ["hombres"],
     "precio": 87000,
@@ -29,6 +33,12 @@
     "etiqueta_promo": "",
     "imagen": "Anillos.png/Anillo_hombre_rolex_plata_piedras_blancas_oro.jpeg",
     "disponible": true,
+    "tipo_talla": "anillo_hombre",
+    "tallas": ["6", "6.5", "7", "7.5", "8", "8.5", "9", "9.5", "10", "10.5", "11"],
+    "variantes": [
+      { "nombre": "Blanco ", "color_hex": "#e5e7eb", "imagen": "Anillos.png/Anillo_hombre_rolex_plata_piedras_blancas_oro.jpeg" },
+      { "nombre": "Verde Esmeralda", "color_hex": "#10b981", "imagen": "Anillos.png/Anillo_hombre_rolex_plata_oro.jpeg" }
+    ],
     "descripcion": "Presencia imponente y acabado de lujo en cada detalle. Este anillo masculino estilo Rolex combina el brillo plateado de su estructura con el emblema central en tono dorado y un halo de circones blancos que aportan un destello limpio y elegante. Una pieza con carácter, ideal para resaltar tu estilo diario o destacar en ocasiones especiales.",
     "detalles_material": "Plata Ley 925 hipoalergénica, libre de níquel, con detalle central dorado y circones blancos.",
     "garantia_producto": ""
@@ -46,6 +56,10 @@
     "etiqueta_promo": "",
     "imagen": "Aretes.png/Aretes_blancos_redondos_xl.jpeg",
     "disponible": true,
+    "tallas": [],
+    "variantes": [
+      { "nombre": "Blanco XL", "color_hex": "#f8fafc", "imagen": "Aretes.png/Aretes_blancos_redondos_xl.jpeg" }
+    ],
     "descripcion": "Máximo brillo y presencia en cada detalle. Estos aretes tipo topo en tamaño XL destacan por su circón blanco de corte redondo brillante, asegurado en una clásica montura de seis uñas en Plata Ley 925 que permite el paso de la luz para un destello tipo diamante. Un diseño imponente, versátil y cómodo, ideal para lucir tanto en el lóbulo como en perforaciones superiores y elevar cualquier estilo.",
     "detalles_material": "Plata Ley 925 hipoalergénica, libre de níquel, con circón blanco AAA de corte redondo brillante.",
     "garantia_producto": ""
@@ -63,7 +77,12 @@
     "etiqueta_promo": "",
     "imagen": "Cadenas.png/cadena_tejidocubano_delgada_5mm.jpeg",
     "disponible": true,
-    "descripcion": "Un clásico infaltable con un brillo superior. Esta cadena de tejido cubano delgado  está elaborada en auténtica plata italiana Ley 925 con acabado pulido espejo que refleja la luz desde cada ángulo. Un diseño versátil, resistente y cómodo, ideal para lucir sola con un estilo limpio o combinar con tu dije favorito.",
+    "tipo_talla": "cadena",
+    "tallas": ["50 cm", "60 cm", "70 cm"],
+    "variantes": [
+      { "nombre": "Plata 925", "color_hex": "#cbd5e1", "imagen": "Cadenas.png/cadena_tejidocubano_delgada_5mm.jpeg" }
+    ],
+    "descripcion": "Un clásico infaltable con un brillo superior. Esta cadena de tejido cubano delgado está elaborada en auténtica plata italiana Ley 925 con acabado pulido espejo que refleja la luz desde cada ángulo. Un diseño versátil, resistente y cómodo, ideal para lucir sola con un estilo limpio o combinar con tu dije favorito.",
     "detalles_material": "Plata Ley 925 sólida, acabado pulido brillante a mano.",
     "garantia_producto": ""
   },
@@ -80,6 +99,11 @@
     "etiqueta_promo": "",
     "imagen": "Anillos.png/Anillo_mujer_rosado_delcado.jpeg",
     "disponible": false,
+    "tipo_talla": "anillo_mujer",
+    "tallas": ["6", "6.5", "7", "7.5", "8", "8.5", "9"],
+    "variantes": [
+      { "nombre": "Rosado", "color_hex": "#f9a8d4", "imagen": "Anillos.png/Anillo_mujer_rosado_delcado.jpeg" }
+    ],
     "descripcion": "Un diseño delicado y femenino con un toque de distinción. Este anillo cuenta con una piedra central de circón rosado en corte redondo, realzada por una banda dividida con microcircones blancos engastados que aportan un brillo sutil desde cualquier ángulo. Perfecto para usar a diario o dar un detalle especial.",
     "detalles_material": "Plata Ley 925 hipoalergénica, libre de níquel, con circones cúbicos.",
     "garantia_producto": ""
@@ -97,6 +121,10 @@
     "etiqueta_promo": "",
     "imagen": "dijes.png/Dije_baño_oro_plata.jpeg",
     "disponible": true,
+    "tallas": [],
+    "variantes": [
+      { "nombre": "Plata / Oro", "color_hex": "#eab308", "imagen": "dijes.png/Dije_baño_oro_plata.jpeg" }
+    ],
     "descripcion": "Un símbolo de fe y distinción con un contraste elegante. Este dije crucifijo combina el brillo plateado de su estructura tubular con remates definidos y la figura en relieve con baño de oro en el centro. Una pieza con presencia y significado, ideal para acompañar tus cadenas diarias o dar como un regalo especial.",
     "detalles_material": "Plata Ley 925 con detalles y baño de oro, hipoalergénica y libre de níquel.",
     "garantia_producto": ""
@@ -114,6 +142,10 @@
     "etiqueta_promo": "",
     "imagen": "Aretes.png/Aretes_mariposa_rosados_seguro_rosca.jpeg",
     "disponible": true,
+    "tallas": [],
+    "variantes": [
+      { "nombre": "Rosado", "color_hex": "#f472b6", "imagen": "Aretes.png/Aretes_mariposa_rosados_seguro_rosca.jpeg" }
+    ],
     "descripcion": "Delicados aretes tipo topo con diseño de mariposa, decorados con circones rosados en sus alas y un sutil brillo central. Una pieza tierna, elegante y muy femenina, ideal para dar un toque único de color y luz a tus perforaciones o estilo diario.",
     "detalles_material": "Plata Ley 925 hipoalergénica, libre de níquel.",
     "garantia_producto": ""
@@ -131,6 +163,11 @@
     "etiqueta_promo": "",
     "imagen": "Anillos.png/Anillo_mujer_corazon_tornasol.jpeg",
     "disponible": true,
+    "tipo_talla": "anillo_mujer",
+    "tallas": ["6", "6.5", "7", "7.5", "8", "8.5", "9"],
+    "variantes": [
+      { "nombre": "Tornasol", "color_hex": "#a78bfa", "imagen": "Anillos.png/Anillo_mujer_corazon_tornasol.jpeg" }
+    ],
     "descripcion": "Un símbolo lleno de magia y brillo. Este anillo de promesa destaca por su piedra central en corte corazón con efecto tornasol, rodeada por un halo de microcircones brillantes y una banda delicadamente engastada. Una pieza romántica y llamativa, perfecta para regalar en una ocasión especial o darle un toque único a tu mano.",
     "detalles_material": "Plata Ley 925 con acabado en rodio (hipoalergénico, libre de níquel) y circones cúbicos.",
     "garantia_producto": ""
@@ -148,6 +185,10 @@
     "etiqueta_promo": "",
     "imagen": "Aretes.png/Aretes_medianos_circon_blanco.jpeg",
     "disponible": true,
+    "tallas": [],
+    "variantes": [
+      { "nombre": "Blanco", "color_hex": "#e2e8f0", "imagen": "Aretes.png/Aretes_medianos_circon_blanco.jpeg" }
+    ],
     "descripcion": "Arete topo minimalista con circón blanco de corte cuadrado y clásico seguro de mariposa. Un diseño elegante y cómodo que aporta un toque único de brillo y luz, ideal para complementar tu estilo diario o combinar en tus perforaciones.",
     "detalles_material": "Plata Ley 925 hipoalergénica, libre de níquel.",
     "garantia_producto": ""
@@ -165,6 +206,11 @@
     "etiqueta_promo": "",
     "imagen": "Cadenas.png/Cadena_camandula_mediana.jpeg",
     "disponible": true,
+    "tipo_talla": "cadena",
+    "tallas": ["50 cm", "60 cm", "70 cm"],
+    "variantes": [
+      { "nombre": "Plata 925", "color_hex": "#cbd5e1", "imagen": "Cadenas.png/Cadena_camandula_mediana.jpeg" }
+    ],
     "descripcion": "Un símbolo tradicional de fe, protección y estilo. Esta delicada camándula está elaborada en auténtica Plata Ley 925, combinando eslabones finos con balines pulidos de alto brillo y una medalla central troquelada en relieve de la Virgen Milagrosa. Una pieza ligera, elegante y llena de significado, ideal para llevar a diario o dar como un regalo especial.",
     "detalles_material": "Plata Ley 925 auténtica, hipoalergénica y libre de níquel, con acabado pulido brillante.",
     "garantia_producto": ""
@@ -182,6 +228,11 @@
     "etiqueta_promo": "",
     "imagen": "Anillos.png/Anillo_circon_verde_tipo_esmeralda_delgado.jpeg",
     "disponible": true,
+    "tipo_talla": "anillo_mujer",
+    "tallas": ["6", "6.5", "7", "7.5", "8", "8.5", "9"],
+    "variantes": [
+      { "nombre": "Verde Esmeralda", "color_hex": "#10b981", "imagen": "Anillos.png/Anillo_circon_verde_tipo_esmeralda_delgado.jpeg" }
+    ],
     "descripcion": "Sofisticación y brillo en un diseño delicado. Este anillo de banda delgada destaca por su piedra central verde intenso tipo esmeralda en montura de uñas, acompañada por microcircones brillantes a los costados que realzan su luz. Una pieza elegante y femenina, ideal para ocasiones especiales, un regalo inolvidable o para darle un toque distintivo a tu mano.",
     "detalles_material": "Plata Ley 925 hipoalergénica, libre de níquel, con piedra central verde tipo esmeralda y microcircones.",
     "garantia_producto": ""
@@ -199,6 +250,10 @@
     "etiqueta_promo": "",
     "imagen": "Aretes.png/Arete_Morado_broche_mariposa.jpeg",
     "disponible": false,
+    "tallas": [],
+    "variantes": [
+      { "nombre": "Morado", "color_hex": "#a855f7", "imagen": "Aretes.png/Arete_Morado_broche_mariposa.jpeg" }
+    ],
     "descripcion": "Arete topo minimalista con circón morado de corte princesa y clásico seguro de mariposa. Un diseño elegante y cómodo que aporta un toque único de color y luz, ideal para complementar tu estilo diario o combinar en tus perforaciones.",
     "detalles_material": "Plata Ley 925 hipoalergénica, libre de níquel.",
     "garantia_producto": ""
@@ -216,6 +271,10 @@
     "etiqueta_promo": "",
     "imagen": "dijes.png/dije_pequeño_plata.jpeg",
     "disponible": true,
+    "tallas": [],
+    "variantes": [
+      { "nombre": "Plata 925", "color_hex": "#cbd5e1", "imagen": "dijes.png/dije_pequeño_plata.jpeg" }
+    ],
     "descripcion": "Un símbolo clásico y discreto con un brillo uniforme. Este dije crucifijo pequeño está elaborado completamente en plata con acabado pulido, figura en relieve y placa superior definida. Su tamaño compacto lo hace ideal para llevar todos los días en cadenas delicadas o combinar con otras piezas.",
     "detalles_material": "Plata Ley 925 hipoalergénica, libre de níquel, con acabado pulido brillante.",
     "garantia_producto": ""
@@ -233,6 +292,10 @@
     "etiqueta_promo": "",
     "imagen": "Aretes.png/Aretes_altagama_mediano_redondo_circon_blanco.jpeg",
     "disponible": true,
+    "tallas": [],
+    "variantes": [
+      { "nombre": "Blanco", "color_hex": "#f1f5f9", "imagen": "Aretes.png/Aretes_altagama_mediano_redondo_circon_blanco.jpeg" }
+    ],
     "descripcion": "Aretes tipo topo minimalistas con circón blanco de corte redondo y clásico seguro de mariposa. Un diseño elegante, cómodo y versátil que aporta un destello limpio de luz, ideal para complementar tu estilo diario o combinar en tus perforaciones.",
     "detalles_material": "Plata Ley 925 hipoalergénica, libre de níquel.",
     "garantia_producto": ""
@@ -250,6 +313,11 @@
     "etiqueta_promo": "",
     "imagen": "Anillos.png/Anillo_mujer_corazon_rosado_delado.jpeg",
     "disponible": true,
+    "tipo_talla": "anillo_mujer",
+    "tallas": ["6", "6.5", "7", "7.5", "8", "8.5", "9"],
+    "variantes": [
+      { "nombre": "Rosado", "color_hex": "#f472b6", "imagen": "Anillos.png/Anillo_mujer_corazon_rosado_delado.jpeg" }
+    ],
     "descripcion": "Un detalle tierno y deslumbrante. Este anillo presenta una hermosa piedra central en forma de corazón de color rosado, enmarcada por un delicado halo y una banda de microcircones brillantes. Una pieza romántica y sofisticada, ideal para regalar o darle un toque muy femenino a tu estilo diario.",
     "detalles_material": "Plata Ley 925 hipoalergénica, libre de níquel.",
     "garantia_producto": ""
@@ -267,27 +335,15 @@
     "etiqueta_promo": "",
     "imagen": "Aretes.png/Aretes_pequeños__broche_mariposa.jpeg",
     "disponible": true,
+    "tallas": [],
+    "variantes": [
+      { "nombre": "Blanco", "color_hex": "#e2e8f0", "imagen": "Aretes.png/Aretes_pequeños__broche_mariposa.jpeg" }
+    ],
     "descripcion": "Aretes tipo topo minimalistas con circón brillante de corte clásico. Un diseño delicado, cómodo y versátil que aporta un toque sutil de luz, ideal para llevar puesto todos los días en cualquier perforación.",
     "detalles_material": "Plata Ley 925 hipoalergénica, libre de níquel.",
     "garantia_producto": ""
   },
-  {
-    "id": 17,
-    "referencia": "AN-017",
-    "nombre": "Anillo Masculino - Rolex",
-    "categoria": "anillos",
-    "subcategoria": ["hombres"],
-    "precio": 87000,
-    "precio_antes": 0,
-    "descuento_porcentaje": 0,
-    "en_promocion": false,
-    "etiqueta_promo": "",
-    "imagen": "Anillos.png/Anillo_hombre_rolex_plata_oro.jpeg",
-    "disponible": true,
-    "descripcion": "Anillo masculino estilo Rolex elaborado en Plata Ley 925 con detalles en contraste dorado. Un diseño imponente, elegante y de acabado pulido brillante, ideal para resaltar tu estilo.",
-    "detalles_material": "Plata Ley 925 hipoalergénica con detalles dorados.",
-    "garantia_producto": ""
-  },
+ 
   {
     "id": 18,
     "referencia": "CD-018",
@@ -301,6 +357,11 @@
     "etiqueta_promo": "",
     "imagen": "Cadenas.png/cadena_plana_con_dije_.jpeg",
     "disponible": true,
+    "tipo_talla": "cadena",
+    "tallas": ["50 cm", "60 cm", "70 cm"],
+    "variantes": [
+      { "nombre": "Plata 925", "color_hex": "#cbd5e1", "imagen": "Cadenas.png/cadena_plana_con_dije_.jpeg" }
+    ],
     "descripcion": "Brillo continuo y un detalle único pensado para ti. Esta cadena plana de eslabones facetados en Plata Ley 925 viene acompañada de un dije colgante con inicial personalizada e incrustaciones brillantes, ideal para lucir a diario o dar un regalo inolvidable.",
     "detalles_material": "Plata Ley 925 hipoalergénica, libre de níquel, con cadena plana de eslabones facetados y dije de inicial con circones.",
     "garantia_producto": ""
@@ -318,6 +379,11 @@
     "etiqueta_promo": "",
     "imagen": "Cadenas.png/cadena_tejido3x1_plata_pequeña.jpeg",
     "disponible": true,
+    "tipo_talla": "cadena",
+    "tallas": ["50 cm", "60 cm", "70 cm"],
+    "variantes": [
+      { "nombre": "Plata 925", "color_hex": "#cbd5e1", "imagen": "Cadenas.png/cadena_tejido3x1_plata_pequeña.jpeg" }
+    ],
     "descripcion": "Ligera, versátil y con el encanto del diseño clásico. Esta cadena con tejido tradicional 3x1 (tres eslabones cortos intercalados con uno alargado) en calibre delgado ofrece un brillo limpio y elegante, ideal para usar sola o combinar con dijes delicados.",
     "detalles_material": "Plata Ley 925 auténtica, hipoalergénica y libre de níquel, con acabado pulido brillante.",
     "garantia_producto": ""
@@ -335,12 +401,15 @@
     "etiqueta_promo": "",
     "imagen": "tobilleras.png/tobillera_mujer_W52.jpeg",
     "disponible": true,
+    "tallas": ["Ajustable"],
+    "variantes": [
+      { "nombre": "Plata 925", "color_hex": "#cbd5e1", "imagen": "tobilleras.png/tobillera_mujer_W52.jpeg" }
+    ],
     "descripcion": "Un toque sutil y femenino lleno de significado. Esta delicada tobillera para mujer está elaborada en auténtica Plata Ley 925 con eslabones rectangulares finos y dije central del Árbol de la Vida acompañado por pequeñas plumas colgantes en relieve. Su diseño ligero con acabado pulido brillante ofrece movimiento, frescura y comodidad, ideal para resaltar tu estilo diario o complementar looks de verano.",
     "detalles_material": "Plata Ley 925 auténtica, hipoalergénica y libre de níquel, con cadena de eslabones alargados y dijes colgantes (Árbol de la Vida y plumas) en acabado pulido brillante.",
     "garantia_producto": ""
   },
-
- {
+  {
     "id": 21,
     "referencia": "CTC-07",
     "nombre": "Cadena Tejido Chino – Plata Italiana",
@@ -353,14 +422,19 @@
     "etiqueta_promo": "",
     "imagen": "Cadenas.png/CTC07.jpeg",
     "disponible": true,
+    "tipo_talla": "cadena",
+    "tallas": ["50 cm", "60 cm", "70 cm"],
+    "variantes": [
+      { "nombre": "Plata 925", "color_hex": "#cbd5e1", "imagen": "Cadenas.png/CTC07.jpeg" }
+    ],
     "descripcion": "Un estilo limpio y equilibrado con un brillo natural. Esta cadena de tejido trenzado uniforme está elaborada en auténtica plata sólida Ley 925 con acabado brillante que refleja la luz con elegancia. Un diseño versátil, resistente y cómodo, ideal para lucir sola o combinar con tu dije favorito.",
     "detalles_material": "Plata Ley 925 sólida, acabado pulido brillante a mano.",
     "garantia_producto": ""
   },
-   {
+  {
     "id": 22,
     "referencia": "PH-01",
-    "nombre": "Pulsera Tejido 3x1 – Plata Ley 925 ",
+    "nombre": "Pulsera Tejido 3x1 – Plata Ley 925",
     "categoria": "pulseras",
     "subcategoria": ["masculina", "unisex"],
     "precio": 67000,
@@ -370,11 +444,15 @@
     "etiqueta_promo": "",
     "imagen": "manillas.png/manilla3x1.jpeg",
     "disponible": true,
-    "descripcion": "Un clásico infaltable con un brillo superior. Esta manilla de tejido Fígaro delgado está elaborada en auténtica plata italiana Ley 925 con acabado pulido espejo que refleja la luz desde cada ángulo. Un diseño versátil, resistente y cómodo, ideal para lucir sola con un estilo limpio o combinar con tu reloj.",
+    "tallas": ["Ajustable"],
+    "variantes": [
+      { "nombre": "Plata 925", "color_hex": "#cbd5e1", "imagen": "manillas.png/manilla3x1.jpeg" }
+    ],
+    "descripcion": "Un clásico infaltable con un brillo superior. Esta pulsera de tejido Fígaro delgado está elaborada en auténtica plata italiana Ley 925 con acabado pulido espejo que refleja la luz desde cada ángulo. Un diseño versátil, resistente y cómodo, ideal para lucir sola con un estilo limpio o combinar con tu reloj.",
     "detalles_material": "Plata Ley 925 sólida, acabado pulido brillante a mano.",
     "garantia_producto": ""
   },
-   {
+  {
     "id": 23,
     "referencia": "w-02",
     "nombre": "Tobillera Flores y Trébol con Circonias – Plata Ley 925",
@@ -387,282 +465,321 @@
     "etiqueta_promo": "",
     "imagen": "tobilleras.png/W02.jpeg",
     "disponible": true,
+    "tallas": ["Ajustable"],
+    "variantes": [
+      { "nombre": "Plata 925", "color_hex": "#cbd5e1", "imagen": "tobilleras.png/W02.jpeg" }
+    ],
     "descripcion": "Un detalle femenino y delicado con un brillo sutil. Esta tobillera de cadena fina ajustable con flores y trébol de cuatro hojas con circonias está elaborada en auténtica plata Ley 925 con acabado brillante que refleja la luz con elegancia. Un diseño cómodo y versátil, ideal para lucir sola con un estilo limpio o combinar con otras piezas.",
     "detalles_material": "Plata Ley 925 sólida, acabado pulido brillante a mano.",
     "garantia_producto": ""
   },
-  
-{
-  "id": 25,
-  "referencia": "ARV-03",
-  "nombre": "Topos Piedra Vinotinto – Plata Ley 925",
-  "categoria": "aretes",
-  "subcategoria": ["broche_mariposa", "topos"],
-  "precio": 17000,
-  "precio_antes": 0,
-  "descuento_porcentaje": 0,
-  "en_promocion": false,
-  "etiqueta_promo": "",
-  "imagen": "Aretes.png/ARV08.jpeg",
-  "disponible": true,
-  "descripcion": "Un detalle clásico con un brillo profundo. Estos topos con piedra redonda facetada en tono vinotinto están elaborados en auténtica plata Ley 925 con acabado brillante que resalta la luz desde cada ángulo. Un diseño versátil, cómodo y elegante, ideal para lucir todos los días o combinar con tus demás joyas.",
-  "detalles_material": "Plata Ley 925 con piedra facetada vinotinto, acabado brillante.",
-  "garantia_producto": ""
-},
-{
-  "id": 26,
-  "referencia": "TPm-0w",
-  "nombre": "Topos Piedra Rosa – Plata Ley 925",
-  "categoria": "aretes",
-  "subcategoria": ["topos" , "broche_mariposa"],
-  "precio": 15000,
-  "precio_antes": 0,
-  "descuento_porcentaje": 0,
-  "en_promocion": false,
-  "etiqueta_promo": "",
-  "imagen": "Aretes.png/ARM07.jpeg",
-  "disponible": true,
-  "descripcion": "Un detalle delicado con un brillo suave y luminoso. Estos topos con piedra redonda facetada en tono rosa están elaborados en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño versátil, cómodo y elegante, ideal para lucir todos los días o combinar con tus demás joyas.",
-  "detalles_material": "Plata Ley 925 con piedra facetada rosa, acabado brillante.",
-  "garantia_producto": ""
-},
-{
-  "id": 27,
-  "referencia": "ARR-03",
-  "nombre": "Topos Piedra Roja – Plata Ley 925",
-  "categoria": "aretes",
-  "subcategoria": ["topos", "broche_mariposa"],
-  "precio": 17000,
-  "precio_antes": 0,
-  "descuento_porcentaje": 0,
-  "en_promocion": false,
-  "etiqueta_promo": "",
-  "imagen": "Aretes.png/ARR09.jpeg",
-  "disponible": true,
-  "descripcion": "Un clásico con un brillo intenso y llamativo. Estos topos con piedra redonda facetada en tono rojo están elaborados en auténtica plata Ley 925 con acabado brillante que resalta la luz desde cada ángulo. Un diseño versátil, cómodo y elegante, ideal para lucir todos los días o combinar con tus demás joyas.",
-  "detalles_material": "Plata Ley 925 con piedra facetada roja, acabado brillante.",
-  "garantia_producto": ""
-},
-{
-  "id": 28,
-  "referencia": "ARL-03",
-  "nombre": "Topos Piedra Lila – Plata Ley 925",
-  "categoria": "aretes",
-  "subcategoria": ["topos", "broche_mariposa"],
-  "precio": 17000,
-  "precio_antes": 0,
-  "descuento_porcentaje": 0,
-  "en_promocion": false,
-  "etiqueta_promo": "",
-  "imagen": "Aretes.png/ARL10.jpeg",
-  "disponible": true,
-  "descripcion": "Un detalle sutil con un brillo fresco y elegante. Estos topos con piedra redonda facetada en tono lila están elaborados en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño versátil, ligero y cómodo, ideal para uso diario o para combinar con tus demás joyas.",
-  "detalles_material": "Plata Ley 925 con piedra facetada lila, acabado brillante.",
-  "garantia_producto": ""
-},
-{
-  "id": 29,
-  "referencia": "CD-01",
-  "nombre": "Candongas Lisas Clásicas – Plata Ley 925",
-  "categoria": "aretes",
-  "subcategoria": ["candongas"],
-  "precio": 19000,
-  "precio_antes": 0,
-  "descuento_porcentaje": 0,
-  "en_promocion": false,
-  "etiqueta_promo": "",
-  "imagen": "Aretes.png/ARCP01.jpeg",
-  "disponible": true,
-  "descripcion": "Un clásico infaltable con un brillo limpio y constante. Estas candongas lisas de aro delgado están elaboradas en auténtica plata Ley 925 con acabado pulido brillante que refleja la luz desde cada ángulo. Un diseño versátil, ligero y cómodo, ideal para lucir todos los días o combinar con otros aros.",
-  "detalles_material": "Plata Ley 925 sólida, acabado pulido brillante.",
-  "garantia_producto": ""
-},
-{
-  "id": 30,
-  "referencia": "C-01",
-  "nombre": "Cadena Tejido Entrelazado – Plata Ley 925",
-  "categoria": "cadenas",
-  "subcategoria": ["masculina", "unisex"],
-  "precio": 115200,
-  "precio_antes": 0,
-  "descuento_porcentaje": 0,
-  "en_promocion": false,
-  "etiqueta_promo": "",
-  "imagen": "Cadenas.png/CTE05.jpeg",
-  "disponible": true,
-  "descripcion": "Un clásico infaltable con un brillo superior. Esta cadena de tejido soga entrelazado está elaborada en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño versátil, resistente y cómodo, ideal para lucir sola con un estilo limpio o combinar con tu dije favorito.",
-  "detalles_material": "Plata Ley 925 sólida, acabado brillante.",
-  "garantia_producto": ""
-},
-{
-  "id": 31,
-  "referencia": "C-01",
-  "nombre": "Cadena Tejido veneciano – Plata Ley 925",
-  "categoria": "cadenas",
-  "subcategoria": [ "femenina", "unisex","bebe_grandes"],
-  "precio": 60000,
-  "precio_antes": 70400,
-  "descuento_porcentaje": 0,
-  "en_promocion": false,
-  "etiqueta_promo": "",
-  "imagen": "Cadenas.png/CTV06.jpeg",
-  "disponible": true,
-  "descripcion": "Un diseño moderno con un brillo uniforme y sutil. Esta cadena de tejido plano y perfil delicado está elaborada en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño versátil, resistente y cómodo, ideal para lucir sola con un estilo limpio o combinar con tu dije favorito.",
-  "detalles_material": "Plata Ley 925 sólida, acabado brillante.",
-  "garantia_producto": ""
-},
-{
-  "id": 32,
-  "referencia": "PU-01",
-  "nombre": "Pulsera Tejido Chino – Plata Ley 925",
-  "categoria": "pulseras",
-  "subcategoria": ["hombre", "mujer", "unisex"],
-  "precio": 53200,
-  "precio_antes": 0,
-  "descuento_porcentaje": 0,
-  "en_promocion": false,
-  "etiqueta_promo": "",
-  "imagen": "manillas.png/MTC2.jpeg",
-  "disponible": true,
-  "descripcion": "Un diseño equilibrado con un brillo limpio y constante. Esta pulsera de tejido eslabonado uniforme está elaborada en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño versátil, resistente y cómodo, ideal para lucir sola con un estilo limpio o combinar con tu reloj.",
-  "detalles_material": "Plata Ley 925 sólida, acabado brillante.",
-  "garantia_producto": ""
-},
-{
-  "id": 33,
-  "referencia": "PH-01",
-  "nombre": "Pulsera Tejido espejo – Plata Ley 925",
-  "categoria": "pulseras",
-  "subcategoria": ["femenina", "hombre"],
-  "precio": 75000,
-  "precio_antes": 0,
-  "descuento_porcentaje": 0,
-  "en_promocion": false,
-  "etiqueta_promo": "",
-  "imagen": "manillas.png/MTE3.jpeg",
-  "disponible": true,
-  "descripcion": "Un clásico elegante con un brillo suave y continuo. Esta pulsera de tejido plano tipo espiga está elaborada en auténtica plata Ley 925 con acabado pulido brillante que refleja la luz desde cada ángulo. Un diseño versátil, ligero y cómodo, ideal para lucir sola o combinar con otras pulseras.",
-  "detalles_material": "Plata Ley 925 sólida, acabado pulido brillante.",
-  "garantia_producto": ""
-},
-{
-  "id": 34,
-  "referencia": "A-10",
-  "nombre": "Anillo Infinito con Circonias y Piedra Roja – Plata Ley 925",
-  "categoria": "anillos",
-  "subcategoria": ["mujeres"],
-  "precio": 85300,
-  "precio_antes": 0,
-  "descuento_porcentaje": 0,
-  "en_promocion": false,
-  "etiqueta_promo": "",
-  "imagen": "Anillos.png/A10.jpeg",
-  "disponible": true,
-  "descripcion": "Un detalle romántico con un brillo sutil y definido. Este anillo de diseño infinito con circonias y piedra central roja está elaborado en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño cómodo y versátil, ideal para uso diario o para regalar.",
-  "detalles_material": "Plata Ley 925 con circonias y piedra roja, acabado brillante.",
-  "garantia_producto": ""
-},
-{
-  "id": 35,
-  "referencia": "A-09",
-  "nombre": "Anillo Corazón Tornasol con Circonias – Plata Ley 925",
-  "categoria": "anillos",
-  "subcategoria": ["mujeres"],
-  "precio": 82600,
-  "precio_antes": 0,
-  "descuento_porcentaje": 0,
-  "en_promocion": false,
-  "etiqueta_promo": "",
-  "imagen": "Anillos.png/A09.jpeg",
-  "disponible": true,
-  "descripcion": "Un diseño femenino con un brillo tornasol lleno de matices. Este anillo con piedra central en forma de corazón y detalle de circonias está elaborado en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño cómodo y llamativo, ideal para ocasiones especiales o uso diario.",
-  "detalles_material": "Plata Ley 925 con piedra corazón tornasol y circonias, acabado brillante.",
-  "garantia_producto": ""
-},
-{
-  "id": 36,
-  "referencia": "A-08",
-  "nombre": "Anillo Ovalado Piedra Rosa con Halo – Plata Ley 925",
-  "categoria": "anillos",
-  "subcategoria": ["mujeres"],
-  "precio": 71300,
-  "precio_antes": 80000,
-  "descuento_porcentaje": 0,
-  "en_promocion": false,
-  "etiqueta_promo": "",
-  "imagen": "Anillos.png/A08.jpeg",
-  "disponible": true,
-  "descripcion": "Un clásico delicado con un brillo suave y luminoso. Este anillo con piedra central ovalada en tono rosa y halo de circonias está elaborado en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño cómodo y elegante, ideal para lucir solo en ocasiones especiales o a diario.",
-  "detalles_material": "Plata Ley 925 con piedra ovalada rosa y halo de circonias, acabado brillante.",
-  "garantia_producto": ""
-},
-{
-  "id": 37,
-  "referencia": "A-07",
-  "nombre": "Anillo Redondo Piedra Azul con Halo – Plata Ley 925",
-  "categoria": "anillos",
-  "subcategoria": ["mujeres"],
-  "precio": 62500,
-  "precio_antes": 0,
-  "descuento_porcentaje": 0,
-  "en_promocion": false,
-  "etiqueta_promo": "",
-  "imagen": "Anillos.png/A07.jpeg",
-  "disponible": true,
-  "descripcion": "Un detalle elegante con un brillo profundo y definido. Este anillo con piedra redonda en tono azul profundo rodeada por un halo de circonias está elaborado en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño cómodo y versátil, ideal para uso diario o para regalar.",
-  "detalles_material": "Plata Ley 925 con piedra azul y halo de circonias, acabado brillante.",
-  "garantia_producto": ""
-},
-{
-  "id": 38,
-  "referencia": "A-06",
-  "nombre": "Anillo Solitario Piedra Cuadrada con Circonias – Plata Ley 925",
-  "categoria": "anillos",
-  "subcategoria": ["mujeres"],
-  "precio": 58000,
-  "precio_antes": 0,
-  "descuento_porcentaje": 0,
-  "en_promocion": false,
-  "etiqueta_promo": "",
-  "imagen": "Anillos.png/A06.jpeg",
-  "disponible": true,
-  "descripcion": "Un clásico atemporal con un brillo limpio y marcado. Este anillo solitario con piedra central cuadrada y detalles de circonias en el aro está elaborado en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño fino y cómodo, ideal para lucir solo o acompañar con otros anillos.",
-  "detalles_material": "Plata Ley 925 con piedra cuadrada y circonias, acabado brillante.",
-  "garantia_producto": ""
-},
-{
-  "id": 39,
-  "referencia": "A-05 ",
-  "nombre": "Anillo Solitario Piedra Redonda con Circonias – Plata Ley 925",
-  "categoria": "anillos",
-  "subcategoria": ["mujeres"],
-  "precio": 63800,
-  "precio_antes": 0,
-  "descuento_porcentaje": 0,
-  "en_promocion": false,
-  "etiqueta_promo": "",
-  "imagen": "Anillos.png/A05.jpeg",
-  "disponible": true,
-  "descripcion": "Un diseño refinado con un brillo claro y constante. Este anillo solitario con piedra redonda central y detalles de circonias en el montaje está elaborado en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño cómodo y elegante, ideal para ocasiones especiales o para el día a día.",
-  "detalles_material": "Plata Ley 925 con piedra redonda y circonias, acabado brillante.",
-  "garantia_producto": ""
-},
-{
-  "id": 40,
-  "referencia": "W-01",
-  "nombre": "Tobillera Libélula y Anclas con Circonias – Plata Ley 925",
-  "categoria": "tobilleras",
-  "subcategoria": ["femenina"],
-  "precio": 79400,
-  "precio_antes": 110000,
-  "descuento_porcentaje": 0,
-  "en_promocion": false,
-  "etiqueta_promo": "",
-  "imagen": "tobilleras.png/W1.jpeg",
-  "disponible": true,
-  "descripcion": "Un detalle femenino y delicado con un brillo sutil. Esta tobillera de cadena fina ajustable con dije de libélula con circonias y pequeños detalles de anclas está elaborada en auténtica plata Ley 925 con acabado brillante que refleja la luz con elegancia. Un diseño cómodo y versátil, ideal para lucir sola con un estilo limpio o combinar con otras piezas.",
-  "detalles_material": "Plata Ley 925 con circonias, acabado brillante.",
-  "garantia_producto": ""
-}
-  
+ 
+  {
+    "id": 25,
+    "referencia": "ARV-03",
+    "nombre": "Topos Piedra Facetada – Plata Ley 925",
+    "categoria": "aretes",
+    "subcategoria": ["broche_mariposa", "topos"],
+    "precio": 17000,
+    "precio_antes": 0,
+    "descuento_porcentaje": 0,
+    "en_promocion": false,
+    "etiqueta_promo": "",
+    "imagen": "Aretes.png/ARV08.jpeg",
+    "disponible": true,
+    "tallas": [],
+    "variantes": [
+      {
+        "nombre": "Vinotinto",
+        "referencia": "ARV-03",
+        "precio": 17000,
+        "color_hex": "#7f1d1d",
+        "imagen": "Aretes.png/ARV08.jpeg"
+      },
+      {
+        "nombre": "Rosa",
+        "referencia": "TPm-0w",
+        "precio": 15000,
+        "color_hex": "#f9a8d4",
+        "imagen": "Aretes.png/ARM07.jpeg"
+      },
+      {
+        "nombre": "Rojo",
+        "referencia": "ARR-03",
+        "precio": 17000,
+        "color_hex": "#dc2626",
+        "imagen": "Aretes.png/ARR09.jpeg"
+      },
+      {
+        "nombre": "Lila",
+        "referencia": "ARL-03",
+        "precio": 17000,
+        "color_hex": "#c084fc",
+        "imagen": "Aretes.png/ARL10.jpeg"
+      }
+    ],
+    "descripcion": "Topos con piedra redonda facetada elaborados en auténtica Plata Ley 925 con broche de mariposa y acabado brillante que resalta la luz desde cada ángulo. Un diseño versátil, cómodo y elegante, ideal para lucir todos los días o combinar con tus demás joyas.",
+    "detalles_material": "Plata Ley 925 con piedra facetada (vinotinto, rosa, rojo o lila), acabado brillante.",
+    "garantia_producto": ""
+  },
+  {
+    "id": 29,
+    "referencia": "CD-01",
+    "nombre": "Candongas Lisas Clásicas – Plata Ley 925",
+    "categoria": "aretes",
+    "subcategoria": ["candongas"],
+    "precio": 19000,
+    "precio_antes": 0,
+    "descuento_porcentaje": 0,
+    "en_promocion": false,
+    "etiqueta_promo": "",
+    "imagen": "Aretes.png/ARCP01.jpeg",
+    "disponible": true,
+    "tallas": [],
+    "variantes": [
+      { "nombre": "Plata 925", "color_hex": "#cbd5e1", "imagen": "Aretes.png/ARCP01.jpeg" }
+    ],
+    "descripcion": "Un clásico infaltable con un brillo limpio y constante. Estas candongas lisas de aro delgado están elaboradas en auténtica plata Ley 925 con acabado pulido brillante que refleja la luz desde cada ángulo. Un diseño versátil, ligero y cómodo, ideal para lucir todos los días o combinar con otros aros.",
+    "detalles_material": "Plata Ley 925 sólida, acabado pulido brillante.",
+    "garantia_producto": ""
+  },
+  {
+    "id": 30,
+    "referencia": "C-01",
+    "nombre": "Cadena Tejido Entrelazado – Plata Ley 925",
+    "categoria": "cadenas",
+    "subcategoria": ["masculina", "unisex"],
+    "precio": 115200,
+    "precio_antes": 0,
+    "descuento_porcentaje": 0,
+    "en_promocion": false,
+    "etiqueta_promo": "",
+    "imagen": "Cadenas.png/CTE05.jpeg",
+    "disponible": true,
+    "tipo_talla": "cadena",
+    "tallas": ["50 cm", "60 cm", "70 cm"],
+    "variantes": [
+      { "nombre": "Plata 925", "color_hex": "#cbd5e1", "imagen": "Cadenas.png/CTE05.jpeg" }
+    ],
+    "descripcion": "Un clásico infaltable con un brillo superior. Esta cadena de tejido soga entrelazado está elaborada en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño versátil, resistente y cómodo, ideal para lucir sola con un estilo limpio o combinar con tu dije favorito.",
+    "detalles_material": "Plata Ley 925 sólida, acabado brillante.",
+    "garantia_producto": ""
+  },
+  {
+    "id": 31,
+    "referencia": "C-01",
+    "nombre": "Cadena Tejido veneciano – Plata Ley 925",
+    "categoria": "cadenas",
+    "subcategoria": ["femenina", "unisex", "bebe_grandes"],
+    "precio": 60000,
+    "precio_antes": 70400,
+    "descuento_porcentaje": 0,
+    "en_promocion": false,
+    "etiqueta_promo": "",
+    "imagen": "Cadenas.png/CTV06.jpeg",
+    "disponible": true,
+    "tipo_talla": "cadena",
+    "tallas": ["50 cm", "60 cm", "70 cm"],
+    "variantes": [
+      { "nombre": "Plata 925", "color_hex": "#cbd5e1", "imagen": "Cadenas.png/CTV06.jpeg" }
+    ],
+    "descripcion": "Un diseño moderno con un brillo uniforme y sutil. Esta cadena de tejido plano y perfil delicado está elaborada en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño versátil, resistente y cómodo, ideal para lucir sola con un estilo limpio o combinar con tu dije favorito.",
+    "detalles_material": "Plata Ley 925 sólida, acabado brillante.",
+    "garantia_producto": ""
+  },
+  {
+    "id": 32,
+    "referencia": "PU-01",
+    "nombre": "Pulsera Tejido Chino – Plata Ley 925",
+    "categoria": "pulseras",
+    "subcategoria": ["hombre", "mujer", "unisex"],
+    "precio": 53200,
+    "precio_antes": 0,
+    "descuento_porcentaje": 0,
+    "en_promocion": false,
+    "etiqueta_promo": "",
+    "imagen": "manillas.png/MTC2.jpeg",
+    "disponible": true,
+    "tallas": ["Ajustable"],
+    "variantes": [
+      { "nombre": "Plata 925", "color_hex": "#cbd5e1", "imagen": "manillas.png/MTC2.jpeg" }
+    ],
+    "descripcion": "Un diseño equilibrado con un brillo limpio y constante. Esta pulsera de tejido eslabonado uniforme está elaborada en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño versátil, resistente y cómodo, ideal para lucir sola con un estilo limpio o combinar con tu reloj.",
+    "detalles_material": "Plata Ley 925 sólida, acabado brillante.",
+    "garantia_producto": ""
+  },
+  {
+    "id": 33,
+    "referencia": "PH-01",
+    "nombre": "Pulsera Tejido espejo – Plata Ley 925",
+    "categoria": "pulseras",
+    "subcategoria": ["femenina", "hombre"],
+    "precio": 75000,
+    "precio_antes": 0,
+    "descuento_porcentaje": 0,
+    "en_promocion": false,
+    "etiqueta_promo": "",
+    "imagen": "manillas.png/MTE3.jpeg",
+    "disponible": true,
+    "tallas": ["Ajustable"],
+    "variantes": [
+      { "nombre": "Plata 925", "color_hex": "#cbd5e1", "imagen": "manillas.png/MTE3.jpeg" }
+    ],
+    "descripcion": "Un clásico elegante con un brillo suave y continuo. Esta pulsera de tejido plano tipo espiga está elaborada en auténtica plata Ley 925 con acabado pulido brillante que refleja la luz desde cada ángulo. Un diseño versátil, ligero y cómodo, ideal para lucir sola o combinar con otras pulseras.",
+    "detalles_material": "Plata Ley 925 sólida, acabado pulido brillante.",
+    "garantia_producto": ""
+  },
+  {
+    "id": 34,
+    "referencia": "A-10",
+    "nombre": "Anillo Infinito con Circonias y Piedra Roja – Plata Ley 925",
+    "categoria": "anillos",
+    "subcategoria": ["mujeres"],
+    "precio": 85300,
+    "precio_antes": 0,
+    "descuento_porcentaje": 0,
+    "en_promocion": false,
+    "etiqueta_promo": "",
+    "imagen": "Anillos.png/A10.jpeg",
+    "disponible": true,
+    "tipo_talla": "anillo_mujer",
+    "tallas": ["6", "6.5", "7", "7.5", "8", "8.5", "9"],
+    "variantes": [
+      { "nombre": "Rojo", "color_hex": "#ef4444", "imagen": "Anillos.png/A10.jpeg" }
+    ],
+    "descripcion": "Un detalle romántico con un brillo sutil y definido. Este anillo de diseño infinito con circonias y piedra central roja está elaborado en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño cómodo y versátil, ideal para uso diario o para regalar.",
+    "detalles_material": "Plata Ley 925 con circonias y piedra roja, acabado brillante.",
+    "garantia_producto": ""
+  },
+  {
+    "id": 35,
+    "referencia": "A-09",
+    "nombre": "Anillo Corazón Tornasol con Circonias – Plata Ley 925",
+    "categoria": "anillos",
+    "subcategoria": ["mujeres"],
+    "precio": 82600,
+    "precio_antes": 0,
+    "descuento_porcentaje": 0,
+    "en_promocion": false,
+    "etiqueta_promo": "",
+    "imagen": "Anillos.png/A09.jpeg",
+    "disponible": true,
+    "tipo_talla": "anillo_mujer",
+    "tallas": ["6", "6.5", "7", "7.5", "8", "8.5", "9"],
+    "variantes": [
+      { "nombre": "Tornasol", "color_hex": "#a78bfa", "imagen": "Anillos.png/A09.jpeg" }
+    ],
+    "descripcion": "Un diseño femenino con un brillo tornasol lleno de matices. Este anillo con piedra central en forma de corazón y detalle de circonias está elaborado en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño cómodo y llamativo, ideal para ocasiones especiales o uso diario.",
+    "detalles_material": "Plata Ley 925 con piedra corazón tornasol y circonias, acabado brillante.",
+    "garantia_producto": ""
+  },
+  {
+    "id": 36,
+    "referencia": "A-08",
+    "nombre": "Anillo Ovalado Piedra Rosa con Halo – Plata Ley 925",
+    "categoria": "anillos",
+    "subcategoria": ["mujeres"],
+    "precio": 71300,
+    "precio_antes": 80000,
+    "descuento_porcentaje": 0,
+    "en_promocion": false,
+    "etiqueta_promo": "",
+    "imagen": "Anillos.png/A08.jpeg",
+    "disponible": true,
+    "tipo_talla": "anillo_mujer",
+    "tallas": ["6", "6.5", "7", "7.5", "8", "8.5", "9"],
+    "variantes": [
+      { "nombre": "Rosa", "color_hex": "#f472b6", "imagen": "Anillos.png/A08.jpeg" }
+    ],
+    "descripcion": "Un clásico delicado con un brillo suave y luminoso. Este anillo con piedra central ovalada en tono rosa y halo de circonias está elaborado en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño cómodo y elegante, ideal para lucir solo en ocasiones especiales o a diario.",
+    "detalles_material": "Plata Ley 925 con piedra ovalada rosa y halo de circonias, acabado brillante.",
+    "garantia_producto": ""
+  },
+  {
+    "id": 37,
+    "referencia": "A-07",
+    "nombre": "Anillo Redondo Piedra Azul con Halo – Plata Ley 925",
+    "categoria": "anillos",
+    "subcategoria": ["mujeres"],
+    "precio": 62500,
+    "precio_antes": 0,
+    "descuento_porcentaje": 0,
+    "en_promocion": false,
+    "etiqueta_promo": "",
+    "imagen": "Anillos.png/A07.jpeg",
+    "disponible": true,
+    "tipo_talla": "anillo_mujer",
+    "tallas": ["6", "6.5", "7", "7.5", "8", "8.5", "9"],
+    "variantes": [
+      { "nombre": "Azul", "color_hex": "#3b82f6", "imagen": "Anillos.png/A07.jpeg" }
+    ],
+    "descripcion": "Un detalle elegante con un brillo profundo y definido. Este anillo con piedra redonda en tono azul profundo rodeada por un halo de circonias está elaborado en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño cómodo y versátil, ideal para uso diario o para regalar.",
+    "detalles_material": "Plata Ley 925 con piedra azul y halo de circonias, acabado brillante.",
+    "garantia_producto": ""
+  },
+  {
+    "id": 38,
+    "referencia": "A-06",
+    "nombre": "Anillo Solitario Piedra Cuadrada con Circonias – Plata Ley 925",
+    "categoria": "anillos",
+    "subcategoria": ["mujeres"],
+    "precio": 58000,
+    "precio_antes": 0,
+    "descuento_porcentaje": 0,
+    "en_promocion": false,
+    "etiqueta_promo": "",
+    "imagen": "Anillos.png/A06.jpeg",
+    "disponible": true,
+    "tipo_talla": "anillo_mujer",
+    "tallas": ["6", "6.5", "7", "7.5", "8", "8.5", "9"],
+    "variantes": [
+      { "nombre": "Blanco", "color_hex": "#e2e8f0", "imagen": "Anillos.png/A06.jpeg" }
+    ],
+    "descripcion": "Un clásico atemporal con un brillo limpio y marcado. Este anillo solitario con piedra central cuadrada y detalles de circonias en el aro está elaborado en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño fino y cómodo, ideal para lucir solo o acompañar con otros anillos.",
+    "detalles_material": "Plata Ley 925 con piedra cuadrada y circonias, acabado brillante.",
+    "garantia_producto": ""
+  },
+  {
+    "id": 39,
+    "referencia": "A-05",
+    "nombre": "Anillo Solitario Piedra Redonda con Circonias – Plata Ley 925",
+    "categoria": "anillos",
+    "subcategoria": ["mujeres"],
+    "precio": 63800,
+    "precio_antes": 0,
+    "descuento_porcentaje": 0,
+    "en_promocion": false,
+    "etiqueta_promo": "",
+    "imagen": "Anillos.png/A05.jpeg",
+    "disponible": true,
+    "tipo_talla": "anillo_mujer",
+    "tallas": ["6", "6.5", "7", "7.5", "8", "8.5", "9"],
+    "variantes": [
+      { "nombre": "Blanco", "color_hex": "#e2e8f0", "imagen": "Anillos.png/A05.jpeg" }
+    ],
+    "descripcion": "Un diseño refinado con un brillo claro y constante. Este anillo solitario con piedra redonda central y detalles de circonias en el montaje está elaborado en auténtica plata Ley 925 con acabado brillante que refleja la luz desde cada ángulo. Un diseño cómodo y elegante, ideal para ocasiones especiales o para el día a día.",
+    "detalles_material": "Plata Ley 925 con piedra redonda y circonias, acabado brillante.",
+    "garantia_producto": ""
+  },
+  {
+    "id": 40,
+    "referencia": "W-01",
+    "nombre": "Tobillera Libélula y Anclas con Circonias – Plata Ley 925",
+    "categoria": "tobilleras",
+    "subcategoria": ["femenina"],
+    "precio": 79400,
+    "precio_antes": 110000,
+    "descuento_porcentaje": 0,
+    "en_promocion": false,
+    "etiqueta_promo": "",
+    "imagen": "tobilleras.png/W1.jpeg",
+    "disponible": true,
+    "tallas": ["Ajustable"],
+    "variantes": [
+      { "nombre": "Plata 925", "color_hex": "#cbd5e1", "imagen": "tobilleras.png/W1.jpeg" }
+    ],
+    "descripcion": "Un detalle femenino y delicado con un brillo sutil. Esta tobillera de cadena fina ajustable con dije de libélula con circonias y pequeños detalles de anclas está elaborada en auténtica plata Ley 925 con acabado brillante que refleja la luz con elegancia. Un diseño cómodo y versátil, ideal para lucir sola con un estilo limpio o combinar con otras piezas.",
+    "detalles_material": "Plata Ley 925 con circonias, acabado brillante.",
+    "garantia_producto": ""
+  }
 ]
